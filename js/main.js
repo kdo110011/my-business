@@ -142,6 +142,45 @@
   if (reduce.addEventListener) reduce.addEventListener('change', onPref);
   else if (reduce.addListener) reduce.addListener(onPref);
 
+  /* ---------- Меню на телефоне ---------- */
+  var header = document.querySelector('.site-header');
+  var menuBtn = document.querySelector('.menu-btn');
+  var siteNav = document.getElementById('site-nav');
+  if (header && menuBtn && siteNav) {
+    var menuLabel = menuBtn.querySelector('.menu-label');
+    var setMenu = function (open) {
+      header.classList.toggle('menu-open', open);
+      menuBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      menuLabel.textContent = open ? 'Закрити' : 'Меню';
+    };
+    menuBtn.hidden = false;
+    menuBtn.addEventListener('click', function () { setMenu(!header.classList.contains('menu-open')); });
+    siteNav.addEventListener('click', function (e) { if (e.target.closest('a')) setMenu(false); });
+    document.addEventListener('click', function (e) {
+      if (header.classList.contains('menu-open') && !header.contains(e.target)) setMenu(false);
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && header.classList.contains('menu-open')) { setMenu(false); menuBtn.focus(); }
+    });
+    var closeOnWide = function () { if (!phone.matches) setMenu(false); };
+    if (phone.addEventListener) phone.addEventListener('change', closeOnWide);
+    else if (phone.addListener) phone.addListener(closeOnWide);
+  }
+
+  /* ---------- Подсказка у цен на телефоне: «2 з 6» ---------- */
+  var svcRow = document.querySelector('.cards');
+  var svcCount = document.getElementById('svc-count');
+  if (svcRow && svcCount && svcRow.children.length > 1) {
+    var svcItems = svcRow.children;
+    svcRow.addEventListener('scroll', function () {
+      var step = svcItems[1].offsetLeft - svcItems[0].offsetLeft;
+      var max = svcRow.scrollWidth - svcRow.clientWidth;
+      var n = svcRow.scrollLeft >= max - 4 ? svcItems.length : Math.round(svcRow.scrollLeft / step) + 1;
+      n = Math.min(svcItems.length, Math.max(1, n));
+      svcCount.textContent = n + ' з ' + svcItems.length;
+    }, { passive: true });
+  }
+
   /* ---------- Появление блоков при прокрутке ---------- */
   /* Прячем только то, что при загрузке ниже экрана, и только из скрипта:
      без JS и при «уменьшить движение» всё видно сразу. */
