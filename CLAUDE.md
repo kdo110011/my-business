@@ -21,7 +21,7 @@ Allowed by the user on 2026-12-18: fonts Unbounded and Onest from Google Fonts (
 ## How we build (since 2026-12-18)
 
 - The site is rebuilt from the Claude Design mockup (`design/design.md`) piece by piece. After each piece: say exactly what was done, stop, and wait for the user's «дальше». The plan is in `~/.claude/plans/` (the file for this build).
-- Done, all on branch `site-v2` (not pushed, not merged): header, hero, ticker, «Послуги та ціни» (phone: swipe row), «Для бізнесу», «Прямо з принтера» and «Фігурки» rows, «Коротко про головне» (phone: compact, two per row), FAQ, contacts with map, «Як замовити» with the form, footer, scroll reveal.
+- Done, all on branch `site-v2` (not pushed, not merged): header, hero, ticker, «Послуги та ціни» (phone: swipe row with a slider indicator, no text hint; on phone the video captions are left-aligned with the video), «Для бізнесу», «Прямо з принтера» and «Фігурки» rows, «Коротко про головне» (phone: compact, two per row), FAQ, contacts with map, «Як замовити» with the form, footer, scroll reveal.
 - Next: the user's review of the whole page; brief.md update for the form, map and rows when the user asks; the user sets up the Worker (`worker/README.md`) and sends the Worker URL, then it goes into `data-endpoint`.
 - Texts: from the mockup, with two fixes from brief.md (business discounts without percentages; the hero line «Є ескіз або готова модель?…»). Real texts come later.
 - Show the user the result on both widths (1440 and 390). Local preview: serve `/Users/admin` with `python3 -m http.server` and open `/my-business/`, so relative paths are tested as on Pages.
