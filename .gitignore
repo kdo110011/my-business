@@ -1,1 +1,6 @@
 .env
+competitors/
+screens/
+
+# Оригиналы картинок (в репозиторий идут только готовые WebP из images/)
+originals/
