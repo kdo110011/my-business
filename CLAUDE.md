@@ -10,10 +10,10 @@ Files:
 - `index.html` — the page.
 - `css/style.css` — all styles; phone layout below 900px.
 - `js/main.js` — motion, video rows, horizontal rows, later the form.
-- `img/logo.png` — the logo (copy of `design/logo.png`).
+- `images/` — site pictures in WebP, each under 300 KB: `logo.webp`, `figure-N.webp`, `work-N-desktop.webp` / `work-N-mobile.webp` (video covers). Originals (PNG/JPG) live in `originals/`, which is git-ignored. Pictures below the first screen load lazily (`loading="lazy"`; video covers are set by `js/main.js` when the video is within 600px of the screen).
 - `img/og-image.jpg`, `img/favicon-48.png`, `img/apple-touch-icon.png` — link preview and icons, made from the logo. The JSON-LD in `<head>` (type OnlineBusiness: no address, phone or hours exist) must match the page and brief.md; update it when prices change.
-- `media/works/desktop/` and `media/works/mobile/` — print videos `work-N.mp4` with covers `work-N.jpg`: square for desktop, 4:5 for phone. JS picks the version by width.
-- `media/figures/` — figurines `figure-N.png`, transparent background, one version for both widths.
+- `media/works/desktop/` and `media/works/mobile/` — print videos `work-N.mp4` (covers are in `images/`): square for desktop, 4:5 for phone. JS picks the version by width.
+- Figurines are `images/figure-N.webp`, transparent background, one version for both widths. Tools: `tools/convert-video.swift`, `tools/pad-figure.swift`.
 - Each media folder has a README for the user. The files there now are test placeholders the user will replace with real ones under the same names.
 
 Allowed by the user on 2026-12-18: fonts Unbounded and Onest from Google Fonts (one `<link>`), separate CSS and JS files, a Google Maps iframe of Kyiv without a pin in «Контакти». Anything else external or any library still needs the user's approval.
@@ -65,7 +65,7 @@ Allowed by the user on 2026-12-18: fonts Unbounded and Onest from Google Fonts (
 - Всё должно нормально выглядеть на телефоне: раскладка телефона ниже 900px, каждую правку проверять на 390px, ничего не должно вылезать за ширину экрана.
 - Пути к файлам всегда относительные. Исключение только `og:image` и `og:url`.
 - Анимации выключаются при `prefers-reduced-motion: reduce`: всё видно сразу, ничего не движется, видео сами не запускаются.
-- Картинки — в WebP. Видео остаются в MP4. Сейчас логотип и фигурки лежат в PNG, обложки видео в JPG: перевести в WebP, когда появится конвертер (`cwebp` или `ffmpeg`, сейчас не установлены).
+- Картинки — в WebP. Видео остаются в MP4. Готово: логотип, фигурки и обложки лежат в `images/` как WebP (конвертер на машине нет, кодировал браузером через canvas). Иконки и og-image остаются PNG/JPG.
 
 ## Бизнес
 

@@ -24,7 +24,7 @@
   var videos = Array.prototype.slice.call(document.querySelectorAll('.work-video'));
   videos.forEach(function (v) {
     v.dataset.desktopSrc = v.getAttribute('src');
-    v.dataset.desktopPoster = v.getAttribute('poster');
+    v.dataset.desktopPoster = v.dataset.poster;
     v.muted = true;
   });
 
@@ -32,9 +32,9 @@
     videos.forEach(function (v) {
       var src = phone.matches ? v.dataset.mobileSrc : v.dataset.desktopSrc;
       var poster = phone.matches ? v.dataset.mobilePoster : v.dataset.desktopPoster;
+      if (v.dataset.near) v.setAttribute('poster', poster);
       if (v.getAttribute('src') !== src) {
         var playing = !v.paused;
-        v.setAttribute('poster', poster);
         v.setAttribute('src', src);
         v.load();
         if (playing) tryPlay(v);
@@ -65,6 +65,17 @@
       }
     });
   }
+
+  /* Обложка подгружается, когда до видео осталось примерно экран прокрутки. */
+  var nearIo = 'IntersectionObserver' in window ? new IntersectionObserver(function (entries) {
+    entries.forEach(function (en) {
+      if (!en.isIntersecting) return;
+      en.target.dataset.near = '1';
+      nearIo.unobserve(en.target);
+      pickVersion();
+    });
+  }, { rootMargin: '600px' }) : null;
+  videos.forEach(function (v) { if (nearIo) nearIo.observe(v); else v.dataset.near = '1'; });
 
   pickVersion();
   applyMotion();
