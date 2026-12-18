@@ -374,7 +374,8 @@
     if (!okContact) { contactInput.focus(); return; }
 
     /* Блок 9: здесь подключить отправку заявки (idea, contact, files).
-       Пока данные никуда не уходят: показываем сообщение со ссылкой на Telegram. */
+       Пока данные никуда не уходят: честно говорим об этом и даём ссылку на Telegram
+       (текст в index.html, блок #order-done; после подключения отправки поменять на «Дякуємо»). */
 
     var title = document.getElementById('done-title');
     form.hidden = true;
