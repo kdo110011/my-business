@@ -1,0 +1,8 @@
+# Сюда кладём исходники (большие файлы). В git они не попадают, только эти подсказки.
+*
+!.gitignore
+!README.md
+!videos/
+!figures/
+!videos/README.md
+!figures/README.md

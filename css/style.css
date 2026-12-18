@@ -553,6 +553,9 @@ h2 {
 .field input[aria-invalid="true"] { border-color: var(--accent-strong); }
 .field-hint { font-size: 14px; line-height: 20px; color: var(--muted); }
 .field-error { font-size: 14px; line-height: 20px; color: var(--accent-strong); }
+.send-error { padding: 12px 16px; border: 2px solid var(--accent-strong); border-radius: 12px; }
+.hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+.btn[disabled] { opacity: .6; cursor: progress; transform: none; }
 
 /* Поле для файлов: кликабельна вся плашка, сам input спрятан */
 .visually-hidden {
