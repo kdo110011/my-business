@@ -27,6 +27,7 @@ h1, h2, h3, p { margin: 0; }
 
 .wrap { max-width: 1200px; margin: 0 auto; }
 .accent-text { color: var(--accent-strong); }
+.muted { color: var(--muted); }
 section[id], #zayavka { scroll-margin-top: 96px; }
 
 a:focus-visible, button:focus-visible {
@@ -381,6 +382,40 @@ h2 {
 .more { margin-top: 32px; }
 .more a { font-weight: 600; color: var(--surface); }
 
+/* ---------- Коротко про головне ---------- */
+.why-section { padding-bottom: 72px; }
+.tiles { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 20px; }
+.tile {
+  border: 2px solid var(--line);
+  border-radius: 24px;
+  padding: 28px 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+.span-5 { grid-column: span 5; }
+.span-7 { grid-column: span 7; }
+.span-4 { grid-column: span 4; }
+.tile-dark { background: var(--ink); border-color: var(--ink); color: var(--surface); }
+/* Мягкие фоны из палитры: сиреневый и персиковый */
+.tile-soft { background: rgba(204, 188, 225, .28); border-color: transparent; }
+.tile-warm { background: rgba(234, 184, 161, .38); border-color: transparent; }
+.tile-dark .tile-text { opacity: .8; }
+.big { font-family: var(--display); font-size: 56px; line-height: 60px; font-weight: 600; }
+.tile-title { font-family: var(--display); font-size: 20px; line-height: 28px; font-weight: 500; text-wrap: balance; }
+.tile-text { text-wrap: pretty; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin-top: 8px; }
+.chips span {
+  border: 2px solid var(--line);
+  border-radius: 999px;
+  padding: 4px 16px;
+  font-size: 15px;
+  line-height: 20px;
+  font-weight: 600;
+}
+
 /* ---------- Как заказать и форма ---------- */
 #order { padding-bottom: 80px; }
 .steps-wrap { position: relative; }
@@ -601,6 +636,34 @@ h2 {
   .biz-list { padding-left: 0; justify-self: center; align-items: flex-start; }
   .biz-list li { text-align: left; }
   .biz-cta { min-width: 0; width: 100%; justify-self: stretch; }
+  /* Телефон: плитки компактные, две в ряд; цифра слева от подписи */
+  .why-section { padding-bottom: 48px; }
+  .tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  .span-4 { grid-column: auto; }
+  .span-5, .span-7, .span-4.tile-ship { grid-column: 1 / -1; }
+  .tile { padding: 16px; border-radius: 20px; gap: 4px; }
+  .big { font-size: 40px; line-height: 44px; }
+  .tile-title { font-size: 16px; line-height: 22px; }
+  .tile-text { font-size: 14px; line-height: 20px; }
+  .tile-dark, .tile-soft, .tile-ship {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    grid-template-areas: "big title" "big text";
+    column-gap: 16px;
+    row-gap: 2px;
+    align-items: center;
+    text-align: left;
+    padding: 16px 20px;
+  }
+  .tile-dark .big, .tile-soft .big { grid-area: big; }
+  .tile-dark .tile-title, .tile-soft .tile-title, .tile-ship .tile-title { grid-area: title; align-self: end; }
+  .tile-dark .tile-text, .tile-ship .tile-text { grid-area: text; align-self: start; }
+  .tile-soft { grid-template-areas: "big title" "chips chips"; }
+  .tile-soft .tile-title { align-self: center; }
+  .tile-soft .chips { grid-area: chips; justify-content: flex-start; margin-top: 8px; }
+  .chips { gap: 6px; }
+  .chips span { font-size: 14px; line-height: 20px; padding: 4px 12px; }
+  .tile-ship { grid-template-areas: "title" "text"; grid-template-columns: minmax(0, 1fr); }
   #order { padding-bottom: 48px; }
   .steps { grid-template-columns: minmax(0, 1fr); gap: 24px; }
   .steps-line { display: none; }
