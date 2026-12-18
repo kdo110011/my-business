@@ -286,7 +286,7 @@
   /* Файлы: фото, PDF, 3D-модели. Держим список сами, чтобы можно было
      добавлять по одному и убирать лишние. */
   var MAX_FILES = 5;
-  var MAX_SIZE = 20 * 1024 * 1024;
+  var MAX_TOTAL = 40 * 1024 * 1024; /* общий размер: у Worker память 128 МБ */
   var OK_EXT = /\.(jpe?g|png|webp|gif|heic|heif|pdf|stl|obj|3mf|step|stp)$/i;
   var fileInput = document.getElementById('f-files');
   var drop = document.querySelector('.drop');
@@ -298,7 +298,7 @@
     return b < 1024 * 1024 ? Math.max(1, Math.round(b / 1024)) + ' КБ' : (b / 1024 / 1024).toFixed(1).replace('.', ',') + ' МБ';
   }
   function syncInput() {
-    /* Чтобы в Блоке 9 файлы ушли вместе с формой, кладём список обратно в input */
+    /* Список файлов живёт в files; в input кладём его же, чтобы поле показывало то же самое */
     try {
       var dt = new DataTransfer();
       files.forEach(function (f) { dt.items.add(f); });
@@ -336,9 +336,10 @@
     var problems = [];
     Array.prototype.forEach.call(incoming, function (f) {
       if (!OK_EXT.test(f.name)) { problems.push(f.name + ': такий формат не підходить'); return; }
-      if (f.size > MAX_SIZE) { problems.push(f.name + ': більше 20 МБ'); return; }
       if (files.some(function (g) { return g.name === f.name && g.size === f.size; })) return;
       if (files.length >= MAX_FILES) { problems.push('Можна додати до ' + MAX_FILES + ' файлів'); return; }
+      var total = files.reduce(function (sum, g) { return sum + g.size; }, 0);
+      if (total + f.size > MAX_TOTAL) { problems.push(f.name + ': разом файли не більше 40 МБ'); return; }
       files.push(f);
     });
     fileErr.textContent = problems.filter(function (p, i) { return problems.indexOf(p) === i; }).join('. ');
@@ -364,6 +365,41 @@
     if (e.dataTransfer && e.dataTransfer.files) addFiles(e.dataTransfer.files);
   });
 
+  /* ---------- Отправка ---------- */
+  /* Адрес берём из data-endpoint у формы. Пустой адрес = отправка не подключена. */
+  var endpoint = (form.getAttribute('data-endpoint') || '').trim();
+  var openedAt = Date.now();
+  var sending = false;
+  var sendErr = document.getElementById('e-send');
+  var submitBtn = form.querySelector('button[type="submit"]');
+  var doneTitle = document.getElementById('done-title');
+  var doneText = document.getElementById('done-text');
+  var NOT_SENT = { title: 'Заявку ще не надіслано', text: 'Поки що форма не передає заявки нам. Щоб ми її отримали, напишіть у Telegram: опишіть ідею й додайте фото або ескіз.' };
+  var SENT = { title: 'Дякуємо', text: 'Ми отримали вашу заявку й незабаром зв\'яжемося з вами. Якщо хочете щось додати, напишіть нам у Telegram.' };
+  var SENT_NO_FILES = { title: 'Заявку надіслано', text: 'Текст дійшов, а файли ні. Надішліть, будь ласка, фото або ескіз нам у Telegram.' };
+
+  function showDone(msg) {
+    doneTitle.textContent = msg.title;
+    doneText.textContent = msg.text;
+    form.hidden = true;
+    done.hidden = false;
+    doneTitle.focus();
+  }
+  function showSendError(text) {
+    sendErr.textContent = text || 'Не вдалося надіслати заявку. Перевірте з\'єднання й спробуйте ще раз або напишіть нам у Telegram.';
+    sendErr.hidden = false;
+  }
+  function resetForm() {
+    form.reset();
+    files = [];
+    lastWant = '';
+    fileErr.hidden = true;
+    syncInput();
+    render();
+    setError(comment, false);
+    setError(contactInput, false);
+  }
+
   form.addEventListener('submit', function (e) {
     e.preventDefault();
     var okIdea = ideaOk();
@@ -373,13 +409,40 @@
     if (!okIdea) { comment.focus(); return; }
     if (!okContact) { contactInput.focus(); return; }
 
-    /* Блок 9: здесь подключить отправку заявки (idea, contact, files).
-       Пока данные никуда не уходят: честно говорим об этом и даём ссылку на Telegram
-       (текст в index.html, блок #order-done; после подключения отправки поменять на «Дякуємо»). */
+    sendErr.hidden = true;
+    if (!endpoint) { showDone(NOT_SENT); return; }  /* адрес Worker ещё не вписан */
+    if (sending) return;
+    sending = true;
+    submitBtn.disabled = true;
+    submitBtn.textContent = 'Надсилаємо…';
 
-    var title = document.getElementById('done-title');
-    form.hidden = true;
-    done.hidden = false;
-    title.focus();
+    var data = new FormData();
+    data.append('idea', comment.value.trim());
+    data.append('contact', contactInput.value.trim());
+    data.append('website', form.elements.website.value);
+    data.append('t', String(Date.now() - openedAt));
+    files.forEach(function (f) { data.append('files', f, f.name); });
+
+    var ctrl = 'AbortController' in window ? new AbortController() : null;
+    var timer = setTimeout(function () { if (ctrl) ctrl.abort(); }, 90000);
+    fetch(endpoint, { method: 'POST', body: data, signal: ctrl ? ctrl.signal : undefined })
+      .then(function (r) {
+        return r.json().catch(function () { return { ok: false }; });
+      })
+      .then(function (body) {
+        if (body && body.ok) {
+          showDone(body.files_failed ? SENT_NO_FILES : SENT);
+          resetForm();
+        } else {
+          showSendError(body && body.error === 'too_big' ? 'Файли завеликі: разом не більше 40 МБ.' : '');
+        }
+      })
+      .catch(function () { showSendError(''); })
+      .then(function () {
+        clearTimeout(timer);
+        sending = false;
+        submitBtn.disabled = false;
+        submitBtn.textContent = 'Надіслати';
+      });
   });
 })();
