@@ -448,6 +448,24 @@ h2 {
 .answer { padding: 0 24px 20px; color: var(--muted); text-wrap: pretty; }
 .answer a { color: var(--ink); font-weight: 600; }
 
+/* ---------- Контакти ---------- */
+.contacts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; text-align: left; }
+.contact { border: 2px solid var(--line); border-radius: 20px; padding: 24px; }
+.contact-title { font-family: var(--display); font-size: 20px; line-height: 28px; font-weight: 500; margin-bottom: 12px; }
+.contact-text { line-height: 28px; }
+.contact-text a { color: var(--ink); }
+.contact-buttons { flex-direction: column; gap: 12px; margin-top: 16px; }
+.only-mob { display: none; }
+.map {
+  margin-top: 24px;
+  border: 2px solid var(--line);
+  border-radius: 20px;
+  overflow: hidden;
+  background: var(--line);
+}
+.map iframe { display: block; width: 100%; height: 360px; border: 0; }
+#contacts .note { margin-top: 12px; }
+
 /* ---------- Как заказать и форма ---------- */
 #order { padding-bottom: 80px; }
 .steps-wrap { position: relative; }
@@ -700,6 +718,17 @@ h2 {
   .faq summary { padding: 16px 48px 16px 16px; font-size: 16px; line-height: 22px; }
   .faq summary::after { right: 16px; }
   .answer { padding: 0 16px 16px; font-size: 15px; line-height: 22px; }
+  /* Контакти: Telegram на всю ширину, «Отримання» и «Оплата» парой */
+  .contacts { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  .contact-tg { grid-column: 1 / -1; }
+  .contact { padding: 16px; }
+  .contact-title { font-size: 16px; line-height: 22px; margin-bottom: 8px; }
+  .contact-text { font-size: 15px; line-height: 24px; }
+  .only-desk { display: none; }
+  .only-mob { display: flex; }
+  .contact-buttons .btn { width: 100%; }
+  .map { margin-top: 12px; }
+  .map iframe { height: 280px; }
   #order { padding-bottom: 48px; }
   .steps { grid-template-columns: minmax(0, 1fr); gap: 24px; }
   .steps-line { display: none; }
