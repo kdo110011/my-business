@@ -614,6 +614,13 @@ h2 {
 .obj { animation: objf 8s linear infinite; }
 @keyframes objf { 0%, 86% { opacity: 1; } 96%, 100% { opacity: 0; } }
 
+/* ---------- Появление при прокрутке (классы ставит js/main.js) ---------- */
+.rv-h { opacity: 0; transform: translateY(20px); }
+.rv-t { transition: opacity .5s ease-out, transform .5s ease-out !important; }
+.steps-line { transform-origin: left center; }
+.dr-h { transform: scaleX(0); }
+.dr-t { transition: transform .9s ease-out !important; }
+
 /* ---------- Телефон ---------- */
 @media (max-width: 899px) {
   .site-header { padding: 8px 16px; }
@@ -740,6 +747,8 @@ h2 {
 /* ---------- Уменьшить движение ---------- */
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
+  .rv-h { opacity: 1; transform: none; }
+  .dr-h { transform: none; }
   .faq details, .faq summary::after { transition: none; }
   .field input, .field textarea, .drop { transition: none; }
   .btn, .nav a, .rail-btn, .fig-pic img { transition: none !important; }
