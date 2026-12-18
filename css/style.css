@@ -98,7 +98,7 @@ a:focus-visible, button:focus-visible {
 .header-cta { flex: 0 0 auto; }
 .menu-btn { display: none; }
 .menu-btn[hidden] { display: none; }
-.swipe-hint { display: none; }
+.swipe-track { display: none; }
 
 /* ---------- Первый экран ---------- */
 .hero { position: relative; overflow: hidden; padding: 48px 40px 80px; }
@@ -381,7 +381,7 @@ h2 {
 }
 .work-title { font-family: var(--display); font-size: 18px; line-height: 26px; font-weight: 500; }
 .work-meta { font-size: 14px; line-height: 20px; opacity: .8; }
-.work-cta { min-width: 220px; }
+.work-cta { min-width: 220px; margin-top: auto; }
 .more { margin-top: 20px; }
 .more a {
   display: inline-flex;
@@ -417,6 +417,7 @@ h2 {
 .tile-title { font-family: var(--display); font-size: 20px; line-height: 28px; font-weight: 500; text-wrap: balance; }
 .tile-text { text-wrap: pretty; }
 .chips { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin-top: 8px; }
+.chips span b { font-weight: 700; }
 .chips span {
   border: 2px solid var(--line);
   border-radius: 999px;
@@ -687,9 +688,9 @@ h2 {
   .nav a { display: flex; align-items: center; justify-content: center; min-height: 48px; font-size: 16px; line-height: 24px; }
   @keyframes menu-in { from { opacity: 0; transform: translateY(-8px); } to { opacity: 1; transform: none; } }
 
-  /* Подсказка под рядом услуг: сколько карточек и что ряд листается */
-  .swipe-hint { display: flex; justify-content: center; gap: 8px; margin-top: 4px; font-size: 14px; line-height: 20px; color: var(--muted); }
-  .swipe-hint b { color: var(--ink); font-weight: 600; }
+  /* Ползунок под рядом услуг: показывает, что ряд листается, и где вы сейчас */
+  .swipe-track { display: block; position: relative; height: 6px; margin: 8px auto 0; max-width: 200px; border-radius: 999px; background: var(--line); overflow: hidden; }
+  .swipe-thumb { position: absolute; left: 0; top: 0; bottom: 0; width: 40%; border-radius: 999px; background: var(--accent); }
 
   .hero { padding: 24px 16px 48px; }
   .hero-grid { grid-template-columns: minmax(0, 1fr); gap: 40px; }
@@ -749,6 +750,7 @@ h2 {
   #figures .rail-track > li { flex-basis: 64%; }
   .work-photo { aspect-ratio: 4 / 5; }
   .slot-tag { font-size: 14px; line-height: 20px; }
+  .work { align-items: stretch; gap: 8px; text-align: left; }
   .work-meta { font-size: 16px; line-height: 24px; }
   .work-cta { min-width: 0; width: 100%; }
 

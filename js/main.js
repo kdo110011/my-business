@@ -178,18 +178,21 @@
     else if (phone.addListener) phone.addListener(closeOnWide);
   }
 
-  /* ---------- Подсказка у цен на телефоне: «2 з 6» ---------- */
+  /* ---------- Ползунок у цен на телефоне ---------- */
   var svcRow = document.querySelector('.cards');
-  var svcCount = document.getElementById('svc-count');
-  if (svcRow && svcCount && svcRow.children.length > 1) {
-    var svcItems = svcRow.children;
-    svcRow.addEventListener('scroll', function () {
-      var step = svcItems[1].offsetLeft - svcItems[0].offsetLeft;
+  var svcThumb = document.getElementById('svc-thumb');
+  if (svcRow && svcThumb) {
+    var moveThumb = function () {
       var max = svcRow.scrollWidth - svcRow.clientWidth;
-      var n = svcRow.scrollLeft >= max - 4 ? svcItems.length : Math.round(svcRow.scrollLeft / step) + 1;
-      n = Math.min(svcItems.length, Math.max(1, n));
-      svcCount.textContent = n + ' з ' + svcItems.length;
-    }, { passive: true });
+      if (max <= 0) return;
+      var w = Math.max(20, Math.min(100, svcRow.clientWidth / svcRow.scrollWidth * 100));
+      var x = Math.min(1, Math.max(0, svcRow.scrollLeft / max)) * (100 - w);
+      svcThumb.style.width = w + '%';
+      svcThumb.style.left = x + '%';
+    };
+    svcRow.addEventListener('scroll', moveThumb, { passive: true });
+    window.addEventListener('resize', moveThumb);
+    moveThumb();
   }
 
   /* ---------- Появление блоков при прокрутке ---------- */
