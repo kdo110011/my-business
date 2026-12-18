@@ -37,7 +37,7 @@ Allowed by the user on 2026-12-18: fonts Unbounded and Onest from Google Fonts (
 
 - The page text is Ukrainian, polite «ви» form (set by brief.md, confirmed by the user, overriding their original request for Russian). Talk to the user in Russian.
 - Prices and business discounts in brief.md were approved by the user on 2026-12-15. If prices appear on the page, take them only from brief.md, written as «від …»; never invent any. The exact price is named after the order is agreed.
-- Main action (user's decision 2026-12-18): the order form (name, phone, comment) in «Як замовити», anchor `#zayavka`. Every «Написати свою ідею» button (header, first screen, after prices, business band) and every «Хочу таке саме» leads to it. Sending is not connected until Block 9: on submit show a short thank-you and a «Написати в Telegram» button to the group, no phone number.
+- Main action (user's decision 2026-12-18): the order form (name, «Як з вами зв'язатися» as free text, idea, files up to 5 × 20 MB; user's decision 2026-12-18: no separate phone field) in «Як замовити», anchor `#zayavka`. Every «Написати свою ідею» button (header, first screen, after prices, business band) and every «Хочу таке саме» leads to it. Sending is not connected until Block 9: on submit show a short thank-you and a «Написати в Telegram» button to the group, no phone number.
 - The Telegram group `t.me/di3Dideas` stays as a second way to order and a traffic source. The channel `t.me/di3Dworkshop` is the showcase, second first-screen button «Подивитися наші роботи», outlined. Never point the main order action at the channel: it is view-only.
 - No floating or sticky buttons, pop-ups, snow or garlands. On the phone the button sits inside the page, not pinned to the bottom. The header is the only sticky element.
 - Look: light page `#f3f3f4`, text `#2a2428`, accent `#eb6130`, lines `#ccbce1`, business band `#eab8a1`. Exact values, sizes and blocks are in `design/design.md`. Print videos and figurines sit in horizontal rows (wheel, trackpad, swipe, arrow buttons; the wheel returns to the page at the row's end). Videos play muted in a loop only while visible, like a GIF; MP4, not GIF. Test media are labelled «ТЕСТ»; never pass a placeholder off as real work.
@@ -56,7 +56,7 @@ Allowed by the user on 2026-12-18: fonts Unbounded and Onest from Google Fonts (
 **Для кого сайт и главное действие**
 - Частные люди (себе или на подарок), владельцы животных, бизнес (салоны, кафе, магазины, компании: мерч с логотипом, декор).
 - Сейчас заказы идут только по знакомству. Сайт должен дать первый поток заказов со стороны.
-- Главное действие: оставить заявку в форме на сайте (имя, телефон, комментарий). Telegram-группа — второй способ. Посмотреть работы в канале можно второй кнопкой первого экрана.
+- Главное действие: оставить заявку в форме на сайте (имя, как связаться — свободным текстом, идея, файлы). Telegram-группа — второй способ. Посмотреть работы в канале можно второй кнопкой первого экрана.
 
 **Тон текстов**
 - Украинский язык, на «ви», вежливо.
