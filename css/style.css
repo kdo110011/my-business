@@ -1,0 +1,343 @@
+/* di.3D — стили по макету из Claude Design (design/design.md) */
+
+:root {
+  --surface: #f3f3f4;
+  --ink: #2a2428;
+  --muted: #5e555b;
+  --accent: #eb6130;
+  --line: #ccbce1;
+  --accent-strong: #b8400f;
+  --band: #eab8a1;
+  --display: 'Unbounded', 'Onest', system-ui, sans-serif;
+  --sans: 'Onest', system-ui, sans-serif;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--surface);
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: 16px;
+  line-height: 24px;
+}
+img, svg { display: block; }
+h1, h2, h3, p { margin: 0; }
+
+.wrap { max-width: 1200px; margin: 0 auto; }
+.accent-text { color: var(--accent-strong); }
+section[id] { scroll-margin-top: 96px; }
+
+a:focus-visible, button:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
+}
+
+/* ---------- Кнопки ---------- */
+.btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 52px;
+  padding: 12px 24px;
+  border-radius: 999px;
+  border: 2px solid transparent;
+  font-family: var(--sans);
+  font-size: 16px;
+  line-height: 20px;
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color .2s ease, color .2s ease, border-color .2s ease, transform .2s ease;
+}
+.btn:hover { transform: translateY(-2px); }
+.btn:active { transform: scale(.98); }
+.btn-primary { background: var(--accent); border-color: var(--accent); color: var(--ink); }
+.btn-primary:hover { background: var(--ink); border-color: var(--ink); color: var(--surface); }
+.btn-outline { border-color: var(--ink); color: var(--ink); background: transparent; }
+.btn-outline:hover { background: var(--line); }
+.btn-sm { min-height: 44px; padding: 8px 20px; font-size: 15px; }
+
+/* ---------- Шапка ---------- */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  background: rgba(243, 243, 244, .72);
+  -webkit-backdrop-filter: blur(16px);
+  backdrop-filter: blur(16px);
+  border-bottom: 1px solid rgba(204, 188, 225, .9);
+  padding: 8px 40px;
+}
+.header-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 64px;
+}
+.logo { display: flex; flex: 0 0 auto; }
+.logo img { height: 56px; width: auto; }
+.nav { display: flex; gap: 8px; align-items: center; white-space: nowrap; min-width: 0; }
+.nav a {
+  font-size: 15px;
+  line-height: 20px;
+  color: var(--ink);
+  text-decoration: none;
+  border: 2px solid var(--line);
+  border-radius: 999px;
+  padding: 8px 16px;
+  transition: background-color .2s ease;
+}
+.nav a:hover { background: var(--line); }
+.header-cta { flex: 0 0 auto; }
+
+/* ---------- Первый экран ---------- */
+.hero { position: relative; overflow: hidden; padding: 48px 40px 80px; }
+.hero-deco {
+  position: absolute;
+  left: 0; right: 0; top: -90px; bottom: 0;
+  pointer-events: none;
+  will-change: transform;
+}
+.deco-dots {
+  position: absolute;
+  right: 40px; bottom: -10px;
+  width: 300px; height: 200px;
+  border-radius: 48px;
+  background-image: radial-gradient(circle at 10px 10px, var(--line) 3px, transparent 3.5px);
+  background-size: 32px 32px;
+}
+.deco-ring { position: absolute; border: 2px solid var(--line); border-radius: 50%; }
+.deco-ring-1 { right: -30px; top: 70px; width: 320px; height: 320px; }
+.deco-ring-2 { left: -150px; bottom: 60px; width: 220px; height: 220px; }
+.hero-grid {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 56px;
+  align-items: center;
+}
+.hero-text { display: flex; flex-direction: column; align-items: flex-start; gap: 24px; }
+.badge {
+  display: inline-block;
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 600;
+  border: 2px solid var(--line);
+  border-radius: 999px;
+  padding: 6px 16px;
+}
+.brand { font-family: var(--display); font-size: 104px; line-height: 100px; font-weight: 600; }
+h1 { font-family: var(--display); font-size: 44px; line-height: 52px; font-weight: 600; text-wrap: balance; }
+.lead { color: var(--muted); max-width: 520px; }
+.hero-buttons { display: flex; gap: 16px; }
+.printer {
+  position: relative;
+  width: 100%;
+  max-width: 488px;
+  margin: 0 auto;
+  border: 2px solid var(--line);
+  border-radius: 28px;
+  background: var(--surface);
+  padding: 16px;
+}
+.printer svg { width: 100%; height: auto; }
+.float {
+  position: absolute;
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 600;
+  background: var(--ink);
+  color: var(--surface);
+  padding: 8px 16px;
+  border-radius: 999px;
+  white-space: nowrap;
+  animation: flt 5s ease-in-out infinite alternate;
+}
+.float-1 { left: -28px; top: 40px; }
+.float-2 { right: -24px; bottom: 84px; animation-delay: -2s; }
+
+/* ---------- Секции ---------- */
+.section { padding: 72px 40px; text-align: center; }
+.dark { background: var(--ink); color: var(--surface); }
+.dark a:focus-visible { outline-color: var(--surface); }
+h2 {
+  margin: 0 0 32px;
+  font-family: var(--display);
+  font-size: 30px;
+  line-height: 38px;
+  font-weight: 600;
+  text-wrap: balance;
+}
+.btn-light-outline { border-color: var(--surface); color: var(--surface); background: transparent; }
+.btn-light-outline:hover { background: var(--surface); color: var(--ink); }
+
+/* ---------- Прямо з принтера ---------- */
+.intro { margin: -16px auto 32px; opacity: .85; max-width: 600px; }
+.intro-light { color: var(--muted); opacity: 1; }
+
+/* Горизонтальный ряд: колесо, тачпад, свайп, стрелки */
+.rail { position: relative; }
+.rail-controls { display: flex; justify-content: flex-end; gap: 8px; margin-bottom: 16px; }
+.rail-btn {
+  width: 44px; height: 44px;
+  border-radius: 50%;
+  border: 2px solid currentColor;
+  background: transparent;
+  color: inherit;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background-color .2s ease, color .2s ease, opacity .2s ease;
+}
+.rail-btn:hover:not(:disabled) { background: var(--line); color: var(--ink); }
+.rail-fits .rail-controls { display: none; }
+.rail-btn:disabled { opacity: .35; cursor: default; }
+.rail-track {
+  list-style: none;
+  margin: 0;
+  padding: 0 0 16px;
+  display: flex;
+  gap: 24px;
+  overflow-x: auto;
+  scroll-snap-type: x proximity;
+  scroll-behavior: smooth;
+  overscroll-behavior-x: contain;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(204, 188, 225, .8) transparent;
+}
+.rail-track:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
+.rail-track > li { flex: 0 0 340px; scroll-snap-align: start; }
+.work { display: flex; flex-direction: column; align-items: center; gap: 12px; }
+
+/* Фигурки без фона */
+.fig { display: flex; flex-direction: column; align-items: center; gap: 12px; }
+.fig-pic {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.fig-pic::before {
+  content: "";
+  position: absolute;
+  left: 18%; right: 18%; bottom: 6%;
+  height: 10%;
+  border-radius: 50%;
+  background: var(--line);
+  opacity: .7;
+}
+.fig-pic img {
+  position: relative;
+  width: 88%;
+  height: 88%;
+  object-fit: contain;
+  transition: transform .35s ease;
+}
+@media (hover: hover) and (min-width: 900px) {
+  .fig:hover .fig-pic img { transform: translateY(-6px) rotate(-2deg); }
+}
+.work-photo {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  border-radius: 20px;
+  overflow: hidden;
+  background: rgba(243, 243, 244, .12);
+}
+.work-video { width: 100%; height: 100%; object-fit: cover; }
+.slot-tag {
+  position: absolute;
+  left: 12px; top: 12px;
+  background: var(--surface);
+  color: var(--ink);
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 600;
+  padding: 4px 12px;
+  border-radius: 999px;
+  letter-spacing: .04em;
+}
+.work-title { font-family: var(--display); font-size: 18px; line-height: 26px; font-weight: 500; }
+.work-meta { font-size: 14px; line-height: 20px; opacity: .8; }
+.work-cta { min-width: 220px; }
+.more { margin-top: 32px; }
+.more a { font-weight: 600; color: var(--surface); }
+
+/* ---------- Подвал ---------- */
+.footer {
+  padding: 24px 40px;
+  text-align: center;
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--muted);
+}
+
+/* ---------- Анимации первого экрана ---------- */
+.w { display: inline-block; animation: wup .7s cubic-bezier(.2, .7, .2, 1) both; animation-delay: var(--d, 0s); }
+.fadein { animation: wup .8s cubic-bezier(.2, .7, .2, 1) both; animation-delay: var(--d, 0s); }
+@keyframes wup { from { opacity: 0; transform: translateY(24px); } }
+@keyframes flt { from { transform: translateY(-6px); } to { transform: translateY(6px); } }
+
+/* Принтер: цикл 8 с */
+.gantry { transform: translateY(-218px); animation: gan 8s linear infinite; }
+@keyframes gan { 0% { transform: translateY(0); } 75% { transform: translateY(-218px); } 88% { transform: translateY(-218px); } 100% { transform: translateY(0); } }
+.noz { animation: noz .9s ease-in-out infinite alternate; }
+@keyframes noz { from { transform: translateX(-64px); } to { transform: translateX(64px); } }
+.cover { transform: scaleY(0); transform-box: fill-box; transform-origin: top; animation: cov 8s linear infinite; }
+@keyframes cov { 0% { transform: scaleY(1); } 75% { transform: scaleY(0); } 100% { transform: scaleY(0); } }
+.obj { animation: objf 8s linear infinite; }
+@keyframes objf { 0%, 86% { opacity: 1; } 96%, 100% { opacity: 0; } }
+
+/* ---------- Телефон ---------- */
+@media (max-width: 899px) {
+  .site-header { padding: 8px 16px; }
+  .header-row { justify-content: center; }
+  .nav, .header-cta { display: none; }
+
+  .hero { padding: 24px 16px 48px; }
+  .hero-grid { grid-template-columns: minmax(0, 1fr); gap: 40px; }
+  .hero-text { align-items: center; text-align: center; gap: 16px; }
+  .badge { font-size: 16px; line-height: 24px; }
+  .brand { font-size: 64px; line-height: 64px; }
+  h1 { font-size: 32px; line-height: 40px; }
+  .hero-buttons { flex-direction: column; width: 100%; }
+  .printer { max-width: 358px; padding: 12px; }
+  .float { font-size: 16px; line-height: 24px; }
+  .float-1 { left: -4px; top: 24px; }
+  .float-2 { right: -4px; bottom: 64px; }
+  .deco-dots { right: -30px; width: 170px; height: 150px; border-radius: 32px; background-size: 24px 24px; }
+  .deco-ring-1 { right: -80px; top: 150px; width: 200px; height: 200px; }
+  .deco-ring-2 { left: -70px; bottom: 90px; width: 150px; height: 150px; }
+
+  .section { padding: 48px 16px; }
+  h2 { margin-bottom: 24px; font-size: 24px; line-height: 32px; }
+
+  .intro { margin: -8px auto 24px; }
+  .rail-controls { display: none; }
+  .rail-track { gap: 16px; margin: 0 -16px; padding: 0 16px 16px; scroll-padding: 0 16px; }
+  .rail-track > li { flex-basis: 78%; }
+  #figures .rail-track > li { flex-basis: 64%; }
+  .work-photo { aspect-ratio: 4 / 5; }
+  .slot-tag { font-size: 14px; line-height: 20px; }
+  .work-meta { font-size: 16px; line-height: 24px; }
+  .work-cta { min-width: 0; width: 100%; }
+
+  .footer { padding: 24px 16px; font-size: 16px; line-height: 24px; }
+}
+
+/* ---------- Уменьшить движение ---------- */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .btn, .nav a, .rail-btn, .fig-pic img { transition: none !important; }
+  .fig:hover .fig-pic img { transform: none !important; }
+  .rail-track { scroll-behavior: auto; }
+  .btn:hover, .btn:active { transform: none !important; }
+  .w, .fadein, .float, .gantry, .noz, .cover, .obj { animation: none !important; }
+}

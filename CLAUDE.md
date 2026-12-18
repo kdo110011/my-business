@@ -4,11 +4,30 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## What this is
 
-Landing page for «di.3D», a 3D-printing business in Kyiv. The whole site is one static file, `index.html` (CSS inline, no JS, no libraries, no external images), plus `logo.jpg`. There is no build, lint, or test step. `brief.md` is the source of truth for business facts and tone.
+Landing page for «di.3D», a 3D-printing business in Kyiv. Plain HTML, CSS and JavaScript, no frameworks, no libraries, no build, lint, or test step. All paths are relative: the site lives at `…github.io/my-business/`, not at the domain root. `brief.md` is the source of truth for business facts and tone. `design/design.md` is the source of truth for look, layout, motion and mobile behavior (colors, type, spacing, blocks, animations, `prefers-reduced-motion`).
+
+Files:
+- `index.html` — the page.
+- `css/style.css` — all styles; phone layout below 900px.
+- `js/main.js` — motion, video rows, horizontal rows, later the form.
+- `img/logo.png` — the logo (copy of `design/logo.png`).
+- `media/works/desktop/` and `media/works/mobile/` — print videos `work-N.mp4` with covers `work-N.jpg`: square for desktop, 4:5 for phone. JS picks the version by width.
+- `media/figures/` — figurines `figure-N.png`, transparent background, one version for both widths.
+- Each media folder has a README for the user. The files there now are test placeholders the user will replace with real ones under the same names.
+
+Allowed by the user on 2026-12-18: fonts Unbounded and Onest from Google Fonts (one `<link>`), separate CSS and JS files, a Google Maps iframe of Kyiv without a pin in «Контакти». Anything else external or any library still needs the user's approval.
+
+## How we build (since 2026-12-18)
+
+- The site is rebuilt from the Claude Design mockup (`design/design.md`) piece by piece. After each piece: say exactly what was done, stop, and wait for the user's «дальше». The plan is in `~/.claude/plans/` (the file for this build).
+- Done (piece 1): header, hero, «Прямо з принтера» as a horizontal row of print videos, «Фігурки» as a horizontal row of figurines, footer.
+- Next: ticker and «Послуги та ціни», then business band, «Коротко про головне», FAQ, contacts with map, «Як замовити» with the form.
+- Texts: from the mockup, with two fixes from brief.md (business discounts without percentages; the hero line «Є ескіз або готова модель?…»). Real texts come later.
+- Show the user the result on both widths (1440 and 390). Local preview: serve `/Users/admin` with `python3 -m http.server` and open `/my-business/`, so relative paths are tested as on Pages.
 
 ## Run and deploy
 
-- Preview: `open index.html`.
+- Preview: `open index.html`, or the local server above.
 - Deploy: GitHub Pages serves `main` from the repo root at https://kdo110011.github.io/my-business/. A push to `main` rebuilds it in 1–2 minutes.
 - Check a build: `gh api repos/kdo110011/my-business/pages/builds/latest --jq .status` (wait for `built`).
 - `gh` is installed at `~/.local/bin/gh`, which is not on PATH. Prefix `export PATH=$HOME/.local/bin:$PATH`.
@@ -18,10 +37,15 @@ Landing page for «di.3D», a 3D-printing business in Kyiv. The whole site is on
 
 - The page text is Ukrainian, polite «ви» form (set by brief.md, confirmed by the user, overriding their original request for Russian). Talk to the user in Russian.
 - Prices and business discounts in brief.md were approved by the user on 2026-12-15. If prices appear on the page, take them only from brief.md, written as «від …»; never invent any. The exact price is named after the order is agreed.
-- Two CTA buttons, in this order: (1) channel `t.me/di3Dworkshop` is the showcase of finished works; (2) group `t.me/di3Dideas` is where orders and ideas arrive. Button 1 is filled, button 2 is outlined. Don't point the main order action at the channel: it is view-only.
-- Location is only «Самовивіз у Києві». The user asked to leave out the specific metro station. No working hours exist in the brief.
-- `logo.jpg` is a 1254×1254 square with a lot of empty black margin. The `h1` crops it with CSS (wrapper `aspect-ratio:490/800`, image `width:255.9%` with negative percentage margins). If the logo file or its size changes, those numbers must be recomputed. The page background `#0c0c0c` is matched to the logo's black.
-- `og:image` and `og:url` must stay absolute URLs on the Pages domain for link previews in Telegram. Telegram caches previews.
+- Main action (user's decision 2026-12-18): the order form (name, phone, comment) in «Як замовити», anchor `#zayavka`. Every «Написати свою ідею» button (header, first screen, after prices, business band) and every «Хочу таке саме» leads to it. Sending is not connected until Block 9: on submit show a short thank-you and a «Написати в Telegram» button to the group, no phone number.
+- The Telegram group `t.me/di3Dideas` stays as a second way to order and a traffic source. The channel `t.me/di3Dworkshop` is the showcase, second first-screen button «Подивитися наші роботи», outlined. Never point the main order action at the channel: it is view-only.
+- No floating or sticky buttons, pop-ups, snow or garlands. On the phone the button sits inside the page, not pinned to the bottom. The header is the only sticky element.
+- Look: light page `#f3f3f4`, text `#2a2428`, accent `#eb6130`, lines `#ccbce1`, business band `#eab8a1`. Exact values, sizes and blocks are in `design/design.md`. Print videos and figurines sit in horizontal rows (wheel, trackpad, swipe, arrow buttons; the wheel returns to the page at the row's end). Videos play muted in a loop only while visible, like a GIF; MP4, not GIF. Test media are labelled «ТЕСТ»; never pass a placeholder off as real work.
+- Motion must respect `prefers-reduced-motion: reduce` (everything visible at once, no movement, videos don't autoplay and show player controls), as described in `design/design.md`.
+- Location is only «Самовивіз у Києві». The user asked to leave out the specific metro station. No working hours, phone number or address exist: don't add them. The map in «Контакти» shows Kyiv without a pin (user's decision 2026-12-18).
+- The new logo is `img/logo.png` (copy of `design/logo.png`; 465×539, black head with white features, transparent background, light outline). Place it directly on the light page, 56 px high in the header, no tile and no name beside it. `logo.jpg` in the repo root was replaced on 2026-12-17 with a white-on-black 560×675 version and is not part of the new design. The old CSS crop numbers for the 1254×1254 logo (`aspect-ratio:490/800`, `width:255.9%`) and the `#0c0c0c` background belong to the old page only.
+- `og:image` and `og:url` must stay absolute URLs on the Pages domain for link previews in Telegram: the only exception to relative paths. `og:image` is `…/my-business/img/logo.png`. Telegram caches previews.
+- brief.md is not yet updated for the form, the map and the media rows (the user said «пока без брифа» on 2026-12-18). Until it is, the decisions in this file win where they differ.
 
 ## Бизнес
 
@@ -32,19 +56,19 @@ Landing page for «di.3D», a 3D-printing business in Kyiv. The whole site is on
 **Для кого сайт и главное действие**
 - Частные люди (себе или на подарок), владельцы животных, бизнес (салоны, кафе, магазины, компании: мерч с логотипом, декор).
 - Сейчас заказы идут только по знакомству. Сайт должен дать первый поток заказов со стороны.
-- Главное действие: оставить заявку в Telegram. Сначала посмотреть работы в канале, потом написать идею в группе.
+- Главное действие: оставить заявку в форме на сайте (имя, телефон, комментарий). Telegram-группа — второй способ. Посмотреть работы в канале можно второй кнопкой первого экрана.
 
 **Тон текстов**
 - Украинский язык, на «ви», вежливо.
 - Просто и коротко, без пафоса и обещаний «№1 у Києві».
 - Без канцеляризмов и без восклицательных знаков в текстах сайта.
 
-**Услуги и цены** (только из колонки «Пропозиція для сайту» в brief.md; на сайте пишем «від …», точную цену называем после согласования)
+**Услуги и цены** (только из таблицы «Ціни» в brief.md; на сайте пишем «від …», точную цену называем после согласования)
 - Брелоки: від 120 грн, детальні 200–300 грн.
 - Фігурки: від 450 грн, зависит от размера и детализации.
 - Горщики: від 250 грн. Підставки (телефон, геймпад, ноутбук, IQOS): від 250 грн.
 - Іграшки для тварин, вішалки, ключниці, друк за ідеєю клієнта: цен в брифе нет.
-- Для бизнеса от 20 шт.: скидка 10–20% в зависимости от количества.
+- Для бизнеса действуют скидки. Проценты и порог по количеству на сайте не указываем: текст «Для бізнесу діють знижки».
 - Материалы: PLA, PETG, TPU, ASA, ABS, около 20 цветов.
 - Доставка: самовывоз в Киеве, Нова Пошта, Укрпошта. Оплата: наличные, перевод на карту, наложенный платёж.
 
@@ -61,4 +85,4 @@ Sends `brief.md` to a free OpenRouter model to draft slogans and descriptions. S
 
 ## brief.md is public
 
-`brief.md` was pushed to the public repo in commit `0fd759d`, although the user first said not to publish it. After that the user approved its prices and discounts (2026-12-15), so it can stay. Its to-do list still has «Утвердить цены» unchecked. Do not rewrite history or force-push without the user's explicit go-ahead.
+`brief.md` was pushed to the public repo in commit `0fd759d`, although the user first said not to publish it. After that the user approved its prices and discounts (2026-12-15), so it can stay. Do not rewrite history or force-push without the user's explicit go-ahead.

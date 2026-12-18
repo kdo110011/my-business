@@ -4,76 +4,201 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>di.3D — 3D-друк у Києві</title>
-<meta name="description" content="di.3D — 3D-друк з пластику у Києві. Із вашої ідеї зробимо гарну річ.">
-<meta name="theme-color" content="#0c0c0c">
+<meta name="description" content="di.3D — 3D-друк з пластику у Києві. Із вашої ідеї зробимо гарну річ: брелоки, фігурки, іграшки для тварин, підставки та декор.">
+<meta name="theme-color" content="#f3f3f4">
 <meta property="og:type" content="website">
 <meta property="og:title" content="di.3D — 3D-друк у Києві">
 <meta property="og:description" content="Із вашої ідеї зробимо гарну річ. Брелоки, фігурки, іграшки для тварин, підставки та декор.">
-<meta property="og:image" content="https://kdo110011.github.io/my-business/logo.jpg">
+<meta property="og:image" content="https://kdo110011.github.io/my-business/img/logo.png">
 <meta property="og:url" content="https://kdo110011.github.io/my-business/">
-<style>
-  *{box-sizing:border-box;margin:0;padding:0}
-  html{height:100%}
-  body{
-    min-height:100%;
-    font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
-    background:#0c0c0c;color:#f2f4f8;
-    display:flex;align-items:center;justify-content:center;
-    padding:24px;line-height:1.5;
-  }
-  main{width:100%;max-width:640px;text-align:center}
-  h1{margin:0 auto;width:min(28vw,110px);aspect-ratio:490/800;overflow:hidden;position:relative}
-  h1 img{display:block;height:auto;width:255.9%;max-width:none;margin-left:-77.6%;margin-top:-40.8%}
-  ul{list-style:none;margin:32px 0 36px;display:grid;gap:12px}
-  li{font-size:clamp(1.05rem,4.5vw,1.3rem);color:#c9cfdb}
-  .btn{
-    display:inline-block;background:#ff7a3d;color:#14100d;
-    font-size:1.15rem;font-weight:700;text-decoration:none;
-    padding:16px 36px;border-radius:12px;
-    transition:transform .15s,background .15s;
-  }
-  .btn:hover{background:#ff925e;transform:translateY(-2px)}
-  .btn:focus-visible{outline:3px solid #fff;outline-offset:3px}
-  .steps{display:grid;gap:10px;justify-items:center}
-  .btn small{display:block;font-size:.8rem;font-weight:500;opacity:.8;margin-top:2px}
-  .btn.second{background:transparent;color:#ff7a3d;border:2px solid #ff7a3d;padding:14px 34px}
-  .btn.second:hover{background:rgba(255,122,61,.12)}
-  .prices{margin-top:48px;text-align:left}
-  .prices h2{font-size:clamp(1.25rem,5vw,1.5rem);font-weight:700;margin-bottom:8px}
-  .prices .row{display:flex;justify-content:space-between;align-items:baseline;gap:6px 20px;flex-wrap:wrap;padding:14px 0;border-bottom:1px solid #23262d}
-  .prices dt{font-size:clamp(1rem,4.2vw,1.15rem);color:#f2f4f8}
-  .prices dt small{display:block;font-size:.85rem;color:#8d94a3;margin-top:2px}
-  .prices dd{font-size:clamp(1rem,4.2vw,1.15rem);font-weight:700;color:#ff7a3d;margin-left:auto;text-align:right}
-  .prices dd.soft{font-weight:400;color:#c9cfdb;font-size:.95rem}
-  .prices .note{margin-top:14px;font-size:.95rem;color:#8d94a3}
-  .where{margin-top:24px;font-size:.95rem;color:#8d94a3}
-</style>
+<link rel="icon" type="image/png" href="img/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&family=Unbounded:wght@500;600&display=swap">
+<link rel="stylesheet" href="css/style.css">
+<script src="js/main.js" defer></script>
 </head>
 <body>
-<main>
-  <h1><img src="logo.jpg" alt="di.3D" width="1254" height="1254"></h1>
-  <ul>
-    <li>Із вашої ідеї зробимо гарну річ.</li>
-    <li>Брелоки, фігурки, іграшки для тварин, підставки та декор — під ваші розмір і задачу.</li>
-    <li>Покажемо варіанти й узгодимо результат до друку.</li>
-  </ul>
-  <div class="steps">
-    <a class="btn" href="https://t.me/di3Dworkshop" target="_blank" rel="noopener">1. Подивитися наші роботи<small>у Telegram-каналі</small></a>
-    <a class="btn second" href="https://t.me/di3Dideas" target="_blank" rel="noopener">2. Запропонуйте свою ідею в групі каналу</a>
+
+<header class="site-header">
+  <div class="wrap header-row">
+    <a class="logo" href="#hero"><img src="img/logo.png" alt="di.3D" width="465" height="539"></a>
+    <nav class="nav" aria-label="Розділи">
+      <a href="#services">Послуги та ціни</a>
+      <a href="#works">Мої роботи</a>
+      <a href="#faq">Часті запитання</a>
+      <a href="#contacts">Контакти</a>
+    </nav>
+    <a class="btn btn-primary btn-sm header-cta" href="#zayavka">Написати свою ідею</a>
   </div>
-  <section class="prices">
-    <h2>Послуги та ціни</h2>
-    <dl>
-      <div class="row"><dt>Брелоки</dt><dd>від 120 грн<br>детальні — 200–300 грн</dd></div>
-      <div class="row"><dt>Фігурки<small>залежить від розміру та деталізації</small></dt><dd>від 450 грн</dd></div>
-      <div class="row"><dt>Горщики</dt><dd>від 250 грн</dd></div>
-      <div class="row"><dt>Підставки<small>телефон, геймпад, ноутбук, IQOS</small></dt><dd>від 250 грн</dd></div>
-      <div class="row"><dt>Іграшки для тварин, вішалки, ключниці, друк за вашою ідеєю</dt><dd class="soft">ціну узгодимо після обговорення</dd></div>
-      <div class="row"><dt>Для бізнесу від 20 шт.<small>залежно від кількості</small></dt><dd>знижка 10–20%</dd></div>
-    </dl>
-    <p class="note">Точну ціну називаємо після погодження.</p>
-  </section>
-  <p class="where">Самовивіз у Києві</p>
+</header>
+
+<main>
+
+<section id="hero" class="hero">
+  <div class="hero-deco" data-parallax aria-hidden="true">
+    <div class="deco-dots"></div>
+    <div class="deco-ring deco-ring-1"></div>
+    <div class="deco-ring deco-ring-2"></div>
+  </div>
+  <div class="wrap hero-grid">
+    <div class="hero-text">
+      <div class="badge fadein" style="--d:.05s">3D-друк у Києві</div>
+      <div class="brand fadein" style="--d:.15s">di.3D</div>
+      <h1><span class="w" style="--d:.25s">Із</span> <span class="w" style="--d:.34s">вашої</span> <span class="w" style="--d:.43s">ідеї</span> <span class="w" style="--d:.52s">зробимо</span> <span class="w accent-text" style="--d:.60s">гарну</span> <span class="w accent-text" style="--d:.69s">річ</span></h1>
+      <p class="lead fadein" style="--d:.85s">Є ескіз або готова модель? Доопрацюємо розмір і форму та надрукуємо за 1–3 дні після погодження.</p>
+      <div class="hero-buttons fadein" style="--d:1s">
+        <a class="btn btn-primary" href="#zayavka">Написати свою ідею</a>
+        <a class="btn btn-outline" href="https://t.me/di3Dworkshop" target="_blank" rel="noopener">Подивитися наші роботи</a>
+      </div>
+    </div>
+    <div class="printer fadein" style="--d:.35s">
+      <svg viewBox="0 0 480 440" width="480" height="440" role="img" aria-label="3D-принтер друкує вазу шар за шаром">
+<defs><pattern id="sl" width="6" height="6" patternUnits="userSpaceOnUse"><rect y="4.4" width="6" height="1.6" fill="#f3f3f4" opacity=".4"/></pattern></defs>
+<rect x="56" y="70" width="20" height="296" rx="10" fill="#5e555b"/><rect x="404" y="70" width="20" height="296" rx="10" fill="#5e555b"/>
+<rect x="56" y="54" width="368" height="30" rx="15" fill="#5e555b"/>
+<rect x="36" y="358" width="408" height="32" rx="16" fill="#2a2428"/>
+<g class="obj"><path d="M168 360 C 148 300 158 252 200 222 C 216 206 206 164 212 142 L 268 142 C 274 164 264 206 280 222 C 322 252 332 300 312 360 Z" fill="#eb6130"/><path d="M168 360 C 148 300 158 252 200 222 C 216 206 206 164 212 142 L 268 142 C 274 164 264 206 280 222 C 322 252 332 300 312 360 Z" fill="url(#sl)"/></g>
+<rect class="cover" x="130" y="128" width="220" height="236" fill="#f3f3f4"/>
+<g><rect x="66" y="326" width="40" height="32" rx="12" fill="#2a2428"/><circle cx="86" cy="340" r="5" fill="#f3f3f4"/><rect x="372" y="322" width="52" height="36" rx="10" fill="#5e555b"/><rect x="372" y="322" width="52" height="36" rx="10" fill="url(#sl)"/></g>
+<g class="gantry"><rect x="62" y="318" width="356" height="18" rx="9" fill="#2a2428"/><g class="noz"><rect x="220" y="326" width="40" height="28" rx="9" fill="#2a2428"/><rect x="226" y="334" width="28" height="6" rx="3" fill="#f3f3f4" opacity=".5"/><polygon points="232,354 248,354 240,361" fill="#eb6130"/></g></g>
+</svg>
+      <div class="float float-1">Брелоки від 120 грн</div>
+      <div class="float float-2">1–3 дні</div>
+    </div>
+  </div>
+</section>
+
+<section id="works" class="section dark">
+  <div class="wrap">
+    <h2>Прямо з принтера</h2>
+    <p class="intro">Фото й короткі відео друку з нашого каналу. Показуємо варіанти й погоджуємо результат до друку.</p>
+    <div class="rail" data-rail>
+      <div class="rail-controls" aria-label="Прокрутка відео">
+        <button class="rail-btn" type="button" data-dir="-1" aria-label="Назад"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <button class="rail-btn" type="button" data-dir="1" aria-label="Далі"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      </div>
+      <ul class="rail-track" tabindex="0" aria-label="Відео друку">
+        <li class="work">
+          <div class="work-photo">
+            <video class="work-video" src="media/works/desktop/work-1.mp4" poster="media/works/desktop/work-1.jpg"
+              data-mobile-src="media/works/mobile/work-1.mp4" data-mobile-poster="media/works/mobile/work-1.jpg"
+              muted loop playsinline preload="metadata" aria-label="Відео друку: Брелок на ключі"></video>
+            <span class="slot-tag">ВІДЕО</span>
+          </div>
+          <div class="work-title">Брелок на ключі</div>
+          <div class="work-meta">[матеріал] · [час друку]</div>
+          <div class="work-cta"><a class="btn btn-light-outline" href="#zayavka" data-want="Брелок на ключі">Хочу таке саме</a></div>
+        </li>
+        <li class="work">
+          <div class="work-photo">
+            <video class="work-video" src="media/works/desktop/work-2.mp4" poster="media/works/desktop/work-2.jpg"
+              data-mobile-src="media/works/mobile/work-2.mp4" data-mobile-poster="media/works/mobile/work-2.jpg"
+              muted loop playsinline preload="metadata" aria-label="Відео друку: Фігурка улюбленця"></video>
+            <span class="slot-tag">ВІДЕО</span>
+          </div>
+          <div class="work-title">Фігурка улюбленця</div>
+          <div class="work-meta">[матеріал] · [час друку]</div>
+          <div class="work-cta"><a class="btn btn-light-outline" href="#zayavka" data-want="Фігурка улюбленця">Хочу таке саме</a></div>
+        </li>
+        <li class="work">
+          <div class="work-photo">
+            <video class="work-video" src="media/works/desktop/work-3.mp4" poster="media/works/desktop/work-3.jpg"
+              data-mobile-src="media/works/mobile/work-3.mp4" data-mobile-poster="media/works/mobile/work-3.jpg"
+              muted loop playsinline preload="metadata" aria-label="Відео друку: Підставка під телефон"></video>
+            <span class="slot-tag">ВІДЕО</span>
+          </div>
+          <div class="work-title">Підставка під телефон</div>
+          <div class="work-meta">[матеріал] · [час друку]</div>
+          <div class="work-cta"><a class="btn btn-light-outline" href="#zayavka" data-want="Підставка під телефон">Хочу таке саме</a></div>
+        </li>
+        <li class="work">
+          <div class="work-photo">
+            <video class="work-video" src="media/works/desktop/work-4.mp4" poster="media/works/desktop/work-4.jpg"
+              data-mobile-src="media/works/mobile/work-4.mp4" data-mobile-poster="media/works/mobile/work-4.jpg"
+              muted loop playsinline preload="metadata" aria-label="Відео друку: Іграшка для тварин"></video>
+            <span class="slot-tag">ВІДЕО</span>
+          </div>
+          <div class="work-title">Іграшка для тварин</div>
+          <div class="work-meta">[матеріал] · [час друку]</div>
+          <div class="work-cta"><a class="btn btn-light-outline" href="#zayavka" data-want="Іграшка для тварин">Хочу таке саме</a></div>
+        </li>
+        <li class="work">
+          <div class="work-photo">
+            <video class="work-video" src="media/works/desktop/work-5.mp4" poster="media/works/desktop/work-5.jpg"
+              data-mobile-src="media/works/mobile/work-5.mp4" data-mobile-poster="media/works/mobile/work-5.jpg"
+              muted loop playsinline preload="metadata" aria-label="Відео друку: Горщик"></video>
+            <span class="slot-tag">ВІДЕО</span>
+          </div>
+          <div class="work-title">Горщик</div>
+          <div class="work-meta">[матеріал] · [час друку]</div>
+          <div class="work-cta"><a class="btn btn-light-outline" href="#zayavka" data-want="Горщик">Хочу таке саме</a></div>
+        </li>
+        <li class="work">
+          <div class="work-photo">
+            <video class="work-video" src="media/works/desktop/work-6.mp4" poster="media/works/desktop/work-6.jpg"
+              data-mobile-src="media/works/mobile/work-6.mp4" data-mobile-poster="media/works/mobile/work-6.jpg"
+              muted loop playsinline preload="metadata" aria-label="Відео друку: Брелок з логотипом"></video>
+            <span class="slot-tag">ВІДЕО</span>
+          </div>
+          <div class="work-title">Брелок з логотипом</div>
+          <div class="work-meta">[матеріал] · [час друку]</div>
+          <div class="work-cta"><a class="btn btn-light-outline" href="#zayavka" data-want="Брелок з логотипом">Хочу таке саме</a></div>
+        </li>
+      </ul>
+    </div>
+    <p class="more"><a href="https://t.me/di3Dworkshop" target="_blank" rel="noopener">Більше робіт — у нашому каналі</a></p>
+  </div>
+</section>
+
+<section id="figures" class="section">
+  <div class="wrap">
+    <h2>Фігурки</h2>
+    <p class="intro intro-light">Від персонажа до образу вашого улюбленця. Від 450 грн, залежить від розміру і деталізації.</p>
+    <div class="rail" data-rail>
+      <div class="rail-controls" aria-label="Прокрутка фігурок">
+        <button class="rail-btn" type="button" data-dir="-1" aria-label="Назад"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <button class="rail-btn" type="button" data-dir="1" aria-label="Далі"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      </div>
+      <ul class="rail-track" tabindex="0" aria-label="Фігурки">
+        <li class="fig">
+          <div class="fig-pic"><img src="media/figures/figure-1.png" width="800" height="800" alt="[назва фігурки 1]" loading="lazy"></div>
+          <div class="work-title">[назва фігурки 1]</div>
+          <div class="work-cta"><a class="btn btn-outline" href="#zayavka" data-want="[назва фігурки 1]">Хочу таке саме</a></div>
+        </li>
+        <li class="fig">
+          <div class="fig-pic"><img src="media/figures/figure-2.png" width="800" height="800" alt="[назва фігурки 2]" loading="lazy"></div>
+          <div class="work-title">[назва фігурки 2]</div>
+          <div class="work-cta"><a class="btn btn-outline" href="#zayavka" data-want="[назва фігурки 2]">Хочу таке саме</a></div>
+        </li>
+        <li class="fig">
+          <div class="fig-pic"><img src="media/figures/figure-3.png" width="800" height="800" alt="[назва фігурки 3]" loading="lazy"></div>
+          <div class="work-title">[назва фігурки 3]</div>
+          <div class="work-cta"><a class="btn btn-outline" href="#zayavka" data-want="[назва фігурки 3]">Хочу таке саме</a></div>
+        </li>
+        <li class="fig">
+          <div class="fig-pic"><img src="media/figures/figure-4.png" width="800" height="800" alt="[назва фігурки 4]" loading="lazy"></div>
+          <div class="work-title">[назва фігурки 4]</div>
+          <div class="work-cta"><a class="btn btn-outline" href="#zayavka" data-want="[назва фігурки 4]">Хочу таке саме</a></div>
+        </li>
+        <li class="fig">
+          <div class="fig-pic"><img src="media/figures/figure-5.png" width="800" height="800" alt="[назва фігурки 5]" loading="lazy"></div>
+          <div class="work-title">[назва фігурки 5]</div>
+          <div class="work-cta"><a class="btn btn-outline" href="#zayavka" data-want="[назва фігурки 5]">Хочу таке саме</a></div>
+        </li>
+        <li class="fig">
+          <div class="fig-pic"><img src="media/figures/figure-6.png" width="800" height="800" alt="[назва фігурки 6]" loading="lazy"></div>
+          <div class="work-title">[назва фігурки 6]</div>
+          <div class="work-cta"><a class="btn btn-outline" href="#zayavka" data-want="[назва фігурки 6]">Хочу таке саме</a></div>
+        </li>
+      </ul>
+    </div>
+  </div>
+</section>
+
 </main>
+
+<footer class="footer">di.3D · 3D-друк з пластику, Київ</footer>
+
 </body>
 </html>
