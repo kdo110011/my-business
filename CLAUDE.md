@@ -45,7 +45,26 @@ Allowed by the user on 2026-12-18: fonts Unbounded and Onest from Google Fonts (
 - Location is only «Самовивіз у Києві». The user asked to leave out the specific metro station. No working hours, phone number or address exist: don't add them. The map in «Контакти» shows Kyiv without a pin (user's decision 2026-12-18).
 - The new logo is `img/logo.png` (copy of `design/logo.png`; 465×539, black head with white features, transparent background, light outline). Place it directly on the light page, 56 px high in the header, no tile and no name beside it. `logo.jpg` in the repo root was replaced on 2026-12-17 with a white-on-black 560×675 version and is not part of the new design. The old CSS crop numbers for the 1254×1254 logo (`aspect-ratio:490/800`, `width:255.9%`) and the `#0c0c0c` background belong to the old page only.
 - `og:image` and `og:url` must stay absolute URLs on the Pages domain for link previews in Telegram: the only exception to relative paths. `og:image` is `…/my-business/img/logo.png`. Telegram caches previews.
-- brief.md is not yet updated for the form, the map and the media rows (the user said «пока без брифа» on 2026-12-18). Until it is, the decisions in this file win where they differ.
+- brief.md was updated for the form, the map and the media rows on 2026-12-18.
+
+## Сайт
+
+- Одностраничный сайт бизнеса «di.3D»: `index.html`, `css/style.css`, `js/main.js`. Обычный HTML, CSS и JavaScript, без фреймворков и библиотек.
+- Цвета — только переменные из `:root` в `css/style.css`, новых не вводить:
+  - `--surface` `#f3f3f4` — фон страницы и карточек;
+  - `--ink` `#2a2428` — текст, тёмные секции и кнопки;
+  - `--muted` `#5e555b` — второстепенный текст;
+  - `--accent` `#eb6130` — главная кнопка, точки ленты;
+  - `--accent-strong` `#b8400f` — акцент в тексте (цены, «гарну річ», ошибки формы);
+  - `--line` `#ccbce1` — рамки и линии;
+  - `--band` `#eab8a1` — полоса «Для бізнесу».
+- Шрифты (одна ссылка на Google Fonts): Unbounded 500/600 — заголовки, «di.3D», цифры, лента (`--display`); Onest 400/500/600/700 — весь остальной текст (`--sans`).
+- Тексты на странице — на украинском, на «ви» (так в brief.md, подтверждено пользователем). С пользователем говорим по-русски. Тон — из brief.md.
+- Цены, адрес и часы работы — только из brief.md, ничего не выдумывать. Адреса и часов в брифе нет, на сайт их не ставим.
+- Всё должно нормально выглядеть на телефоне: раскладка телефона ниже 900px, каждую правку проверять на 390px, ничего не должно вылезать за ширину экрана.
+- Пути к файлам всегда относительные. Исключение только `og:image` и `og:url`.
+- Анимации выключаются при `prefers-reduced-motion: reduce`: всё видно сразу, ничего не движется, видео сами не запускаются.
+- Картинки — в WebP. Видео остаются в MP4. Сейчас логотип и фигурки лежат в PNG, обложки видео в JPG: перевести в WebP, когда появится конвертер (`cwebp` или `ffmpeg`, сейчас не установлены).
 
 ## Бизнес
 
