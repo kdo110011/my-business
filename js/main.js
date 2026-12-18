@@ -142,6 +142,77 @@
   if (reduce.addEventListener) reduce.addEventListener('change', onPref);
   else if (reduce.addListener) reduce.addListener(onPref);
 
+  /* ---------- Появление блоков при прокрутке ---------- */
+  /* Прячем только то, что при загрузке ниже экрана, и только из скрипта:
+     без JS и при «уменьшить движение» всё видно сразу. */
+  var targets = [];
+  Array.prototype.forEach.call(document.querySelectorAll('main > section'), function (sec) {
+    if (sec.id === 'hero') return;
+    var box = sec.querySelector('.wrap');
+    if (!box) return;
+    var kids = box.classList.contains('biz-grid') ? [box] : Array.prototype.slice.call(box.children);
+    kids.forEach(function (ch) {
+      if (getComputedStyle(ch).display === 'grid') {
+        Array.prototype.forEach.call(ch.children, function (c, i) { targets.push({ el: c, i: i, kind: 'rv' }); });
+      } else {
+        targets.push({ el: ch, i: 0, kind: 'rv' });
+      }
+    });
+  });
+  Array.prototype.forEach.call(document.querySelectorAll('[data-draw]'), function (el) { targets.push({ el: el, i: 0, kind: 'dr' }); });
+
+  var hidden = [];
+  var io = null;
+  function hideCls(k) { return k === 'dr' ? 'dr-h' : 'rv-h'; }
+  function timeCls(k) { return k === 'dr' ? 'dr-t' : 'rv-t'; }
+
+  function reveal(t) {
+    var el = t.el;
+    /* Карточки в сетке идут друг за другом на компьютере, на телефоне без задержек */
+    el.style.transitionDelay = (t.kind === 'rv' && !phone.matches ? Math.min(t.i, 3) * 80 : 0) + 'ms';
+    el.classList.add(timeCls(t.kind));
+    requestAnimationFrame(function () { el.classList.remove(hideCls(t.kind)); });
+    setTimeout(function () { el.classList.remove(timeCls(t.kind)); el.style.transitionDelay = ''; }, 1400);
+  }
+
+  function showAll() {
+    if (io) { io.disconnect(); io = null; }
+    hidden.forEach(function (t) {
+      t.el.classList.remove('rv-h', 'rv-t', 'dr-h', 'dr-t');
+      t.el.style.transitionDelay = '';
+    });
+    hidden.length = 0;
+  }
+
+  function arm() {
+    /* Открыли по ссылке с якорем (#zayavka и т.п.): показываем всё сразу */
+    if (reduce.matches || location.hash || !('IntersectionObserver' in window)) return;
+    var vh = window.innerHeight;
+    var items = new Map();
+    targets.forEach(function (t) {
+      if (t.el.getBoundingClientRect().top > vh) {
+        t.el.classList.add(hideCls(t.kind));
+        hidden.push(t);
+        items.set(t.el, t);
+      }
+    });
+    if (!items.size) return;
+    io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        var t = items.get(en.target);
+        if (!en.isIntersecting || !t) return;
+        reveal(t);
+        io.unobserve(en.target);
+        items.delete(en.target);
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+    items.forEach(function (t, el) { io.observe(el); });
+  }
+  arm();
+  function onReduce() { if (reduce.matches) showAll(); }
+  if (reduce.addEventListener) reduce.addEventListener('change', onReduce);
+  else if (reduce.addListener) reduce.addListener(onReduce);
+
   /* ---------- Форма заявки ---------- */
   var form = document.getElementById('order-form');
   var done = document.getElementById('order-done');
