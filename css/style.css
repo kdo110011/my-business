@@ -372,10 +372,10 @@ h2 {
   left: 12px; top: 12px;
   background: var(--surface);
   color: var(--ink);
-  font-size: 12px;
-  line-height: 16px;
+  font-size: 14px;
+  line-height: 20px;
   font-weight: 600;
-  padding: 4px 12px;
+  padding: 2px 12px;
   border-radius: 999px;
   letter-spacing: .04em;
 }
