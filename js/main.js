@@ -146,7 +146,6 @@
   var form = document.getElementById('order-form');
   var done = document.getElementById('order-done');
   if (!form || !done) return;
-  var nameInput = document.getElementById('f-name');
   var contactInput = document.getElementById('f-contact');
   var comment = document.getElementById('f-comment');
   var lastWant = '';
@@ -168,9 +167,10 @@
     input.setAttribute('aria-invalid', show ? 'true' : 'false');
     if (err) err.hidden = !show;
   }
-  function nameOk() { return nameInput.value.trim().length > 0; }
+  /* Идея: текст или хотя бы один файл */
+  function ideaOk() { return comment.value.trim().length > 0 || files.length > 0; }
   function contactOk() { return contactInput.value.trim().length >= 3; }
-  nameInput.addEventListener('input', function () { if (nameOk()) setError(nameInput, false); });
+  comment.addEventListener('input', function () { if (ideaOk()) setError(comment, false); });
   contactInput.addEventListener('input', function () { if (contactOk()) setError(contactInput, false); });
 
   /* Файлы: фото, PDF, 3D-модели. Держим список сами, чтобы можно было
@@ -235,6 +235,7 @@
     fileErr.hidden = problems.length === 0;
     syncInput();
     render();
+    if (ideaOk()) setError(comment, false);
   }
   fileInput.addEventListener('change', function () {
     var picked = Array.prototype.slice.call(fileInput.files);
@@ -255,18 +256,17 @@
 
   form.addEventListener('submit', function (e) {
     e.preventDefault();
-    var okName = nameOk();
+    var okIdea = ideaOk();
     var okContact = contactOk();
-    setError(nameInput, !okName);
+    setError(comment, !okIdea);
     setError(contactInput, !okContact);
-    if (!okName) { nameInput.focus(); return; }
+    if (!okIdea) { comment.focus(); return; }
     if (!okContact) { contactInput.focus(); return; }
 
-    /* Блок 9: здесь подключить отправку заявки (name, contact, comment, files).
+    /* Блок 9: здесь подключить отправку заявки (idea, contact, files).
        Пока данные никуда не уходят: показываем сообщение со ссылкой на Telegram. */
 
     var title = document.getElementById('done-title');
-    title.textContent = 'Дякуємо, ' + nameInput.value.trim();
     form.hidden = true;
     done.hidden = false;
     title.focus();

@@ -140,6 +140,21 @@
   </div>
 </section>
 
+<section id="business" class="section band">
+  <div class="wrap biz-grid">
+    <div class="biz-text">
+      <h2>Для бізнесу</h2>
+      <p>Мерч з логотипом, декор для салонів і кафе. Для бізнесу діють знижки.</p>
+    </div>
+    <ul class="biz-list">
+      <li>Мерч з логотипом</li>
+      <li>Декор для салонів і кафе</li>
+      <li>Для бізнесу діють знижки</li>
+    </ul>
+    <div class="biz-cta"><a class="btn btn-dark btn-block" href="#zayavka">Написати свою ідею</a></div>
+  </div>
+</section>
+
 <section id="works" class="section dark">
   <div class="wrap">
     <h2>Прямо з принтера</h2>
@@ -283,24 +298,20 @@
     <div id="zayavka" class="order-card">
       <form class="order-form" id="order-form" novalidate>
         <h3 class="form-title">Залиште заявку</h3>
-        <p class="form-sub">Опишіть ідею, додайте фото або файл, і ми зв'яжемося з вами, щоб погодити деталі.</p>
+        <p class="form-sub">Опишіть ідею й залиште контакт. Ми напишемо вам, щоб погодити деталі.</p>
         <div class="field">
-          <label for="f-name">Ім'я</label>
-          <input id="f-name" name="name" type="text" autocomplete="name" required aria-describedby="e-name">
-          <div class="field-error" id="e-name" hidden>Вкажіть, будь ласка, ім'я.</div>
+          <label for="f-comment">Ваша ідея</label>
+          <textarea id="f-comment" name="idea" rows="4" placeholder="Що хочете надрукувати, бажані розмір і колір" aria-describedby="e-comment"></textarea>
+          <div class="field-error" id="e-comment" hidden>Опишіть, будь ласка, ідею або додайте файл.</div>
         </div>
         <div class="field">
           <label for="f-contact">Як з вами зв'язатися</label>
-          <input id="f-contact" name="contact" type="text" autocomplete="off" placeholder="Телефон, нік у Telegram або Instagram, пошта" required aria-describedby="h-contact e-contact">
+          <input id="f-contact" name="contact" type="text" autocomplete="off" placeholder="Нік у Telegram чи Instagram або пошта" required aria-describedby="h-contact e-contact">
           <div class="field-hint" id="h-contact">Напишіть, де вам зручно відповісти.</div>
           <div class="field-error" id="e-contact" hidden>Вкажіть, будь ласка, як з вами зв'язатися.</div>
         </div>
         <div class="field">
-          <label for="f-comment">Ваша ідея <span class="optional">(необов'язково)</span></label>
-          <textarea id="f-comment" name="comment" rows="4" placeholder="Що хочете надрукувати, бажані розмір і колір"></textarea>
-        </div>
-        <div class="field">
-          <span class="field-label" id="l-files">Фото, ескіз або модель <span class="optional">(необов'язково)</span></span>
+          <span class="field-label" id="l-files">Фото, ескіз або модель <span class="optional">(якщо є)</span></span>
           <label class="drop" for="f-files">
             <svg class="drop-icon" viewBox="0 0 24 24" width="28" height="28" aria-hidden="true"><path d="M12 16V4m0 0l-5 5m5-5l5 5M4 16v3a1 1 0 001 1h14a1 1 0 001-1v-3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
             <span class="drop-title">Додати файли</span>
