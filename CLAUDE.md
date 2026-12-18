@@ -11,6 +11,7 @@ Files:
 - `css/style.css` — all styles; phone layout below 900px.
 - `js/main.js` — motion, video rows, horizontal rows, later the form.
 - `img/logo.png` — the logo (copy of `design/logo.png`).
+- `img/og-image.jpg`, `img/favicon-48.png`, `img/apple-touch-icon.png` — link preview and icons, made from the logo. The JSON-LD in `<head>` (type OnlineBusiness: no address, phone or hours exist) must match the page and brief.md; update it when prices change.
 - `media/works/desktop/` and `media/works/mobile/` — print videos `work-N.mp4` with covers `work-N.jpg`: square for desktop, 4:5 for phone. JS picks the version by width.
 - `media/figures/` — figurines `figure-N.png`, transparent background, one version for both widths.
 - Each media folder has a README for the user. The files there now are test placeholders the user will replace with real ones under the same names.
@@ -44,7 +45,7 @@ Allowed by the user on 2026-12-18: fonts Unbounded and Onest from Google Fonts (
 - Motion must respect `prefers-reduced-motion: reduce` (everything visible at once, no movement, videos don't autoplay and show player controls), as described in `design/design.md`.
 - Location is only «Самовивіз у Києві». The user asked to leave out the specific metro station. No working hours, phone number or address exist: don't add them. The map in «Контакти» shows Kyiv without a pin (user's decision 2026-12-18).
 - The new logo is `img/logo.png` (copy of `design/logo.png`; 465×539, black head with white features, transparent background, light outline). Place it directly on the light page, 56 px high in the header, no tile and no name beside it. `logo.jpg` in the repo root was replaced on 2026-12-17 with a white-on-black 560×675 version and is not part of the new design. The old CSS crop numbers for the 1254×1254 logo (`aspect-ratio:490/800`, `width:255.9%`) and the `#0c0c0c` background belong to the old page only.
-- `og:image` and `og:url` must stay absolute URLs on the Pages domain for link previews in Telegram: the only exception to relative paths. `og:image` is `…/my-business/img/logo.png`. Telegram caches previews.
+- `og:image` and `og:url` must stay absolute URLs on the Pages domain for link previews in Telegram: the only exception to relative paths. `og:image` is `…/my-business/img/og-image.jpg` (1200×630, name and offer). Icons: `img/favicon-48.png` (tab) and `img/apple-touch-icon.png` (180, phone home screen). These three stay PNG/JPG, not WebP: Safari and link previews don't reliably support WebP for them. Telegram caches previews.
 - brief.md was updated for the form, the map and the media rows on 2026-12-18.
 
 ## Сайт
