@@ -416,6 +416,38 @@ h2 {
   font-weight: 600;
 }
 
+/* ---------- Часті запитання ---------- */
+.section-tight { padding-top: 0; }
+.faq { max-width: 720px; margin: 0 auto; display: flex; flex-direction: column; gap: 12px; text-align: left; }
+.faq details { border: 2px solid var(--line); border-radius: 16px; transition: border-color .2s ease; }
+.faq details:hover, .faq details[open] { border-color: var(--ink); }
+.faq summary {
+  list-style: none;
+  cursor: pointer;
+  position: relative;
+  padding: 20px 56px 20px 24px;
+  font-family: var(--display);
+  font-size: 18px;
+  line-height: 26px;
+  font-weight: 500;
+  text-wrap: balance;
+  border-radius: 14px;
+}
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary::after {
+  content: "+";
+  position: absolute;
+  right: 20px;
+  top: 50%;
+  margin-top: -14px;
+  font: 500 24px/28px var(--display);
+  color: var(--accent-strong);
+  transition: transform .25s ease;
+}
+.faq details[open] > summary::after { transform: rotate(45deg); }
+.answer { padding: 0 24px 20px; color: var(--muted); text-wrap: pretty; }
+.answer a { color: var(--ink); font-weight: 600; }
+
 /* ---------- Как заказать и форма ---------- */
 #order { padding-bottom: 80px; }
 .steps-wrap { position: relative; }
@@ -664,6 +696,10 @@ h2 {
   .chips { gap: 6px; }
   .chips span { font-size: 14px; line-height: 20px; padding: 4px 12px; }
   .tile-ship { grid-template-areas: "title" "text"; grid-template-columns: minmax(0, 1fr); }
+  .faq { gap: 8px; }
+  .faq summary { padding: 16px 48px 16px 16px; font-size: 16px; line-height: 22px; }
+  .faq summary::after { right: 16px; }
+  .answer { padding: 0 16px 16px; font-size: 15px; line-height: 22px; }
   #order { padding-bottom: 48px; }
   .steps { grid-template-columns: minmax(0, 1fr); gap: 24px; }
   .steps-line { display: none; }
@@ -675,6 +711,7 @@ h2 {
 /* ---------- Уменьшить движение ---------- */
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
+  .faq details, .faq summary::after { transition: none; }
   .field input, .field textarea, .drop { transition: none; }
   .btn, .nav a, .rail-btn, .fig-pic img { transition: none !important; }
   .fig:hover .fig-pic img { transform: none !important; }
