@@ -31,6 +31,7 @@ Allowed by the user on 2026-12-18: fonts Unbounded and Onest from Google Fonts (
 - Preview: `open index.html`, or the local server above.
 - Deploy: GitHub Pages serves `main` from the repo root at https://kdo110011.github.io/my-business/. A push to `main` rebuilds it in 1–2 minutes.
 - Check a build: `gh api repos/kdo110011/my-business/pages/builds/latest --jq .status` (wait for `built`).
+- Railway (since 2026-12-21) serves the same files through `server.js` (Node, built-in modules only; `npm start`), rebuilt on every push to `main`. It serves only `index.html` and `css/`, `js/`, `images/`, `img/`, `media/`: a new site folder or file type must be added to `FOLDERS` / `TYPES` there. `canonical` and `og:` URLs still point to GitHub Pages.
 - `gh` is installed at `~/.local/bin/gh`, which is not on PATH. Prefix `export PATH=$HOME/.local/bin:$PATH`.
 - Git identity is set per-repo to the GitHub noreply address (`369010401+kdo110011@users.noreply.github.com`). Don't replace it with the user's real email: commit emails are public.
 
