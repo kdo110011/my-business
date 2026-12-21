@@ -25,3 +25,6 @@ leads.db
 # Секреты
 .env.*
 .dev.vars*
+
+# Выгрузка заявок: контакты людей
+leads-export.csv

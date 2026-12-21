@@ -24,6 +24,7 @@ CREATE TABLE IF NOT EXISTS leads (
     status     TEXT NOT NULL DEFAULT 'новая'
                CHECK (status IN ('новая', 'в работе', 'готово')),
     created_at TEXT NOT NULL DEFAULT (datetime('now', 'localtime')),
+    service    TEXT,
     CHECK (trim(coalesce(idea, '')) <> '' OR files <> '[]')
 )
 """
