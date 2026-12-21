@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## What this is
 
-Landing page for «di.3D», a 3D-printing business in Kyiv. Plain HTML, CSS and JavaScript, no frameworks, no libraries, no build, lint, or test step. All paths are relative: the site lives at `…github.io/my-business/`, not at the domain root. `brief.md` is the source of truth for business facts and tone. `design/design.md` is the source of truth for look, layout, motion and mobile behavior (colors, type, spacing, blocks, animations, `prefers-reduced-motion`).
+Landing page for «di.3D», a 3D-printing business in Kyiv. Plain HTML, CSS and JavaScript, no frameworks, no libraries, no build, lint, or test step. All paths are relative. The site lives on Railway (since 2026-12-21); the old GitHub Pages address only redirects there. `brief.md` is the source of truth for business facts and tone. `design/design.md` is the source of truth for look, layout, motion and mobile behavior (colors, type, spacing, blocks, animations, `prefers-reduced-motion`).
 
 Files:
 - `index.html` — the page.
@@ -24,14 +24,13 @@ Allowed by the user on 2026-12-18: fonts Unbounded and Onest from Google Fonts (
 - Done, all on branch `site-v2` (not pushed, not merged): header, hero, ticker, «Послуги та ціни» (phone: swipe row with a slider indicator, no text hint; on phone the video captions are left-aligned with the video), «Для бізнесу», «Прямо з принтера» and «Фігурки» rows, «Коротко про головне» (phone: compact, two per row), FAQ, contacts with map, «Як замовити» with the form, footer, scroll reveal.
 - Next: the user's review of the whole page; brief.md update for the form, map and rows when the user asks; the user sets up the Worker (`worker/README.md`) and sends the Worker URL, then it goes into `data-endpoint`.
 - Texts: from the mockup, with two fixes from brief.md (business discounts without percentages; the hero line «Є ескіз або готова модель?…»). Real texts come later.
-- Show the user the result on both widths (1440 and 390). Local preview: serve `/Users/admin` with `python3 -m http.server` and open `/my-business/`, so relative paths are tested as on Pages.
+- Show the user the result on both widths (1440 and 390). Local preview: serve `/Users/admin` with `python3 -m http.server` and open `/my-business/`, so relative paths are tested under a subfolder.
 
 ## Run and deploy
 
 - Preview: `open index.html`, or the local server above.
-- Deploy: GitHub Pages serves `main` from the repo root at https://kdo110011.github.io/my-business/. A push to `main` rebuilds it in 1–2 minutes.
-- Check a build: `gh api repos/kdo110011/my-business/pages/builds/latest --jq .status` (wait for `built`).
-- Railway (since 2026-12-21): https://site-production-c45280a9.up.railway.app (project `di-3d`, service `site`; CLI at `~/.railway/bin/railway`). It serves the same files through `server.js` (Node, built-in modules only; `npm start`), rebuilt on every push to `main`. It serves only `index.html` and `css/`, `js/`, `images/`, `img/`, `media/`: a new site folder or file type must be added to `FOLDERS` / `TYPES` there. `canonical` and `og:` URLs still point to GitHub Pages.
+- Railway (since 2026-12-21): https://site-production-c45280a9.up.railway.app (project `di-3d`, service `site`; CLI at `~/.railway/bin/railway`). It serves the same files through `server.js` (Node, built-in modules only; `npm start`), rebuilt on every push to `main`. It serves only `index.html` and `css/`, `js/`, `images/`, `img/`, `media/`: a new site folder or file type must be added to `FOLDERS` / `TYPES` there. `canonical`, `og:` and JSON-LD URLs point to it.
+- Old address https://kdo110011.github.io/my-business/: GitHub Pages serves the `gh-pages` branch, which holds only a redirect to Railway (`index.html`, `404.html`). Never merge it with `main`. If the Railway address changes, change it there too.
 - `gh` is installed at `~/.local/bin/gh`, which is not on PATH. Prefix `export PATH=$HOME/.local/bin:$PATH`.
 - Git identity is set per-repo to the GitHub noreply address (`369010401+kdo110011@users.noreply.github.com`). Don't replace it with the user's real email: commit emails are public.
 
@@ -46,7 +45,7 @@ Allowed by the user on 2026-12-18: fonts Unbounded and Onest from Google Fonts (
 - Motion must respect `prefers-reduced-motion: reduce` (everything visible at once, no movement, videos don't autoplay and show player controls), as described in `design/design.md`.
 - Location is only «Самовивіз у Києві». The user asked to leave out the specific metro station. No working hours, phone number or address exist: don't add them. The map in «Контакти» shows Kyiv without a pin (user's decision 2026-12-18).
 - The new logo is `img/logo.png` (copy of `design/logo.png`; 465×539, black head with white features, transparent background, light outline). Place it directly on the light page, 56 px high in the header, no tile and no name beside it. `logo.jpg` in the repo root was replaced on 2026-12-17 with a white-on-black 560×675 version and is not part of the new design. The old CSS crop numbers for the 1254×1254 logo (`aspect-ratio:490/800`, `width:255.9%`) and the `#0c0c0c` background belong to the old page only.
-- `og:image` and `og:url` must stay absolute URLs on the Pages domain for link previews in Telegram: the only exception to relative paths. `og:image` is `…/my-business/img/og-image.jpg` (1200×630, name and offer). Icons: `img/favicon-48.png` (tab) and `img/apple-touch-icon.png` (180, phone home screen). These three stay PNG/JPG, not WebP: Safari and link previews don't reliably support WebP for them. Telegram caches previews.
+- `og:image` and `og:url` must stay absolute URLs on the Railway domain for link previews in Telegram: the only exception to relative paths. `og:image` is `…/img/og-image.jpg` (1200×630, name and offer). Icons: `img/favicon-48.png` (tab) and `img/apple-touch-icon.png` (180, phone home screen). These three stay PNG/JPG, not WebP: Safari and link previews don't reliably support WebP for them. Telegram caches previews.
 - brief.md was updated for the form, the map and the media rows on 2026-12-18.
 
 ## Сайт

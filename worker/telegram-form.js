@@ -7,7 +7,7 @@
      BOT_TOKEN       — ключ бота от @BotFather (тип «Секрет»)
      CHAT_ID         — номер группы, например -1001234567890
      ALLOWED_ORIGINS — с каких адресов принимать заявки, через запятую,
-                       например https://kdo110011.github.io
+                       например https://site-production-c45280a9.up.railway.app
 
    Что приходит с формы (multipart/form-data): idea, contact, files (до 5), t, website.
    website — приманка для роботов (человек её не видит), t — сколько миллисекунд страница открыта. */
