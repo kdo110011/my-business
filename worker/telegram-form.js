@@ -1,19 +1,18 @@
 /* di.3D: приём заявки с сайта и отправка её в Telegram-группу.
 
-   Это код для Cloudflare Worker (бесплатный тариф). Он НЕ часть сайта и на GitHub Pages
-   не запускается: его вставляют в Cloudflare по инструкции из worker/README.md.
+   Вызывается из server.js на Railway (POST /zayavka). Написан в виде Cloudflare Worker:
+   fetch(request, env), поэтому при желании работает и там. Инструкция в worker/README.md.
 
-   Секретов в этом файле нет. Ключ бота и номер группы задаются в настройках Worker:
-     BOT_TOKEN       — ключ бота от @BotFather (тип «Секрет»)
-     CHAT_ID         — номер группы, например -1001234567890
-     ALLOWED_ORIGINS — с каких адресов принимать заявки, через запятую,
-                       например https://site-production-c45280a9.up.railway.app
+   Секретов в этом файле нет. Настройки приходят в env из переменных сервиса:
+     BOT_TOKEN       — ключ бота от @BotFather
+     CHAT_ID         — номер закрытой группы, например -1001234567890
+     ALLOWED_ORIGINS — с каких адресов принимать заявки, через запятую
 
    Что приходит с формы (multipart/form-data): idea, contact, files (до 5), t, website.
    website — приманка для роботов (человек её не видит), t — сколько миллисекунд страница открыта. */
 
 const MAX_FILES = 5;
-const MAX_TOTAL = 40 * 1024 * 1024;   // общий размер файлов; память Worker 128 МБ, берём с запасом
+const MAX_TOTAL = 40 * 1024 * 1024;   // общий размер файлов; заявка целиком лежит в памяти
 const MAX_IDEA = 2000;
 const MAX_CONTACT = 200;
 const MIN_OPEN_MS = 1500;
