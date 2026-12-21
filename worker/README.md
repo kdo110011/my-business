@@ -41,7 +41,7 @@
 |---|---|---|
 | `BOT_TOKEN` | Secret (секрет) | ключ бота из шага 1 |
 | `CHAT_ID` | Text | номер группы из шага 3, например `-1001234567890` |
-| `ALLOWED_ORIGINS` | Text | `https://kdo110011.github.io` |
+| `ALLOWED_ORIGINS` | Text | `https://site-production-c45280a9.up.railway.app` |
 
 Нажмите «Deploy» после сохранения.
 
