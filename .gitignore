@@ -4,3 +4,24 @@ screens/
 
 # Оригиналы картинок (в репозиторий идут только готовые WebP из images/)
 originals/
+
+# Базы и выгрузки с данными клиентов
+leads.db
+*.db
+*.db-*
+*.sqlite
+*.sqlite-*
+*.sqlite3
+*.sqlite3-*
+*.csv
+*.tsv
+*.xls
+*.xlsx
+*.ods
+*.sql
+*.dump
+*.bak
+
+# Секреты
+.env.*
+.dev.vars*
