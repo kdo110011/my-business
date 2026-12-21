@@ -371,7 +371,7 @@
     <div id="zayavka" class="order-card">
       <!-- data-endpoint: адрес Cloudflare Worker (инструкция в worker/README.md).
            Пока он пустой, форма честно говорит, что заявку не отправила. -->
-      <form class="order-form" id="order-form" novalidate data-endpoint="">
+      <form class="order-form" id="order-form" novalidate data-endpoint="zayavka">
         <h3 class="form-title">Залиште заявку</h3>
         <p class="form-sub">Опишіть ідею й залиште контакт. Ми напишемо вам, щоб погодити деталі.</p>
         <div class="field">
@@ -407,8 +407,7 @@
         <p class="form-alt">Або напишіть нам у <a href="https://t.me/di3Dideas" target="_blank" rel="noopener">Telegram-групу</a>.</p>
       </form>
       <div class="order-done" id="order-done" role="status" hidden>
-        <!-- Временный текст до Блока 9: форма ещё ничего не отправляет. После подключения отправки
-             вернуть «Дякуємо» и «Ми отримали вашу заявку й скоро з вами зв'яжемося.» -->
+        <!-- Текст по умолчанию: js/main.js заменяет его по ответу сервера -->
         <h3 class="form-title" tabindex="-1" id="done-title">Заявку ще не надіслано</h3>
         <p class="form-sub" id="done-text">Поки що форма не передає заявки нам. Щоб ми її отримали, напишіть у Telegram: опишіть ідею й додайте фото або ескіз.</p>
         <a class="btn btn-primary btn-block" href="https://t.me/di3Dideas" target="_blank" rel="noopener">Написати в Telegram</a>

@@ -300,7 +300,7 @@
   /* Файлы: фото, PDF, 3D-модели. Держим список сами, чтобы можно было
      добавлять по одному и убирать лишние. */
   var MAX_FILES = 5;
-  var MAX_TOTAL = 40 * 1024 * 1024; /* общий размер: у Worker память 128 МБ */
+  var MAX_TOTAL = 40 * 1024 * 1024; /* общий размер, как на сервере */
   var OK_EXT = /\.(jpe?g|png|webp|gif|heic|heif|pdf|stl|obj|3mf|step|stp)$/i;
   var fileInput = document.getElementById('f-files');
   var drop = document.querySelector('.drop');
@@ -424,7 +424,7 @@
     if (!okContact) { contactInput.focus(); return; }
 
     sendErr.hidden = true;
-    if (!endpoint) { showDone(NOT_SENT); return; }  /* адрес Worker ещё не вписан */
+    if (!endpoint) { showDone(NOT_SENT); return; }  /* отправка не подключена */
     if (sending) return;
     sending = true;
     submitBtn.disabled = true;

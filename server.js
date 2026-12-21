@@ -1,9 +1,12 @@
-/* di.3D: маленький сервер для Railway. Отдаёт те же страницы, что и GitHub Pages.
+/* di.3D: маленький сервер для Railway. Отдаёт страницы сайта и принимает заявки из формы.
    Только встроенные модули Node.js, устанавливать нечего. Запуск: node server.js
 
    Наружу видны лишь index.html и файлы сайта из папок ниже. Всё остальное в репозитории
    (brief.md, скрипты, README) по адресу сайта не открывается.
-   Приём заявки из формы добавится сюда же, отдельной веткой для POST. */
+
+   Заявка приходит POST на /zayavka. Проверка и отправка в Telegram лежат в worker/telegram-form.js.
+   Переменные сервиса в Railway: BOT_TOKEN, CHAT_ID (секреты только там, не в репозитории)
+   и по желанию ALLOWED_ORIGINS; без неё принимаются заявки только с адреса самого сайта. */
 
 const http = require('node:http');
 const fs = require('node:fs');
@@ -24,6 +27,66 @@ const TYPES = {
   '.mp4': 'video/mp4',
 };
 const TEXT = ['.html', '.css', '.js'];
+
+const MAX_BODY = 41 * 1024 * 1024;   // 40 МБ файлов и запас на поля формы
+const MAX_UPLOADS = 2;               // сколько заявок принимаем одновременно: каждая лежит в памяти
+const PER_IP = 5;                    // заявок с одного адреса
+const WINDOW_MS = 10 * 60 * 1000;    // за это время
+const handler = import('./worker/telegram-form.js').then((m) => m.default);
+const recent = new Map();
+let uploads = 0;
+
+function sendJson(res, status, body) {
+  res.writeHead(status, { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store', Connection: 'close' });
+  res.end(JSON.stringify(body));
+}
+
+/* Не чаще PER_IP заявок за WINDOW_MS. Адрес посетителя Railway кладёт в X-Real-IP */
+function tooOften(req) {
+  const now = Date.now();
+  for (const [ip, times] of recent) {
+    if (now - times[times.length - 1] > WINDOW_MS) recent.delete(ip);
+  }
+  const ip = req.headers['x-real-ip'] || req.socket.remoteAddress;
+  const times = (recent.get(ip) || []).filter((t) => now - t <= WINDOW_MS);
+  if (times.length >= PER_IP) return true;
+  recent.set(ip, [...times, now]);
+  return false;
+}
+
+async function acceptOrder(req, res) {
+  const length = Number(req.headers['content-length']);
+  if (!(length >= 0)) return sendJson(res, 411, { ok: false, error: 'length' });
+  if (length > MAX_BODY) return sendJson(res, 413, { ok: false, error: 'too_big' });
+  if (uploads >= MAX_UPLOADS) return sendJson(res, 503, { ok: false, error: 'busy' });
+  if (tooOften(req)) return sendJson(res, 429, { ok: false, error: 'too_often' });
+
+  uploads += 1;
+  try {
+    const chunks = [];
+    for await (const chunk of req) chunks.push(chunk);
+    const headers = {};
+    for (const name of ['origin', 'content-type', 'content-length']) {
+      if (req.headers[name]) headers[name] = req.headers[name];
+    }
+    const own = process.env.RAILWAY_PUBLIC_DOMAIN ? 'https://' + process.env.RAILWAY_PUBLIC_DOMAIN : '';
+    const request = new Request('http://localhost/zayavka', { method: 'POST', headers, body: Buffer.concat(chunks) });
+    const answer = await (await handler).fetch(request, {
+      BOT_TOKEN: process.env.BOT_TOKEN,
+      CHAT_ID: process.env.CHAT_ID,
+      ALLOWED_ORIGINS: process.env.ALLOWED_ORIGINS || own,
+    });
+    const body = await answer.json();
+    /* в лог только итог: ни контактов, ни текста заявки */
+    console.log(`заявка: ${answer.status} ${body.ok ? 'принята, файлов не дошло: ' + body.files_failed : body.error}`);
+    sendJson(res, answer.status, body);
+  } catch (error) {
+    console.error('заявка: ошибка сервера:', error.message);
+    if (!res.headersSent) sendJson(res, 500, { ok: false, error: 'server' });
+  } finally {
+    uploads -= 1;
+  }
+}
 
 /* Адрес из запроса → файл на диске, либо null, если такое отдавать нельзя */
 function resolveFile(url) {
@@ -56,6 +119,7 @@ function plain(res, status, text, headers) {
 }
 
 const server = http.createServer((req, res) => {
+  if (req.method === 'POST' && req.url.split('?')[0] === '/zayavka') return acceptOrder(req, res);
   if (req.method !== 'GET' && req.method !== 'HEAD') {
     return plain(res, 405, 'Method Not Allowed', { Allow: 'GET, HEAD' });
   }
