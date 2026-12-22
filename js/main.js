@@ -272,6 +272,7 @@
   if (!form || !done) return;
   var contactInput = document.getElementById('f-contact');
   var comment = document.getElementById('f-comment');
+  var serviceSelect = document.getElementById('f-service');
   var lastWant = '';
 
   /* «Хочу таке саме»: подставляем название работы в поле идеи */
@@ -294,8 +295,10 @@
   /* Идея: текст или хотя бы один файл */
   function ideaOk() { return comment.value.trim().length > 0 || files.length > 0; }
   function contactOk() { return contactInput.value.trim().length >= 3; }
+  function serviceOk() { return serviceSelect.value !== ''; }
   comment.addEventListener('input', function () { if (ideaOk()) setError(comment, false); });
   contactInput.addEventListener('input', function () { if (contactOk()) setError(contactInput, false); });
+  serviceSelect.addEventListener('change', function () { if (serviceOk()) setError(serviceSelect, false); });
 
   /* Файлы: фото, PDF, 3D-модели. Держим список сами, чтобы можно было
      добавлять по одному и убирать лишние. */
@@ -388,9 +391,9 @@
   var submitBtn = form.querySelector('button[type="submit"]');
   var doneTitle = document.getElementById('done-title');
   var doneText = document.getElementById('done-text');
-  var NOT_SENT = { title: 'Заявку ще не надіслано', text: 'Поки що форма не передає заявки нам. Щоб ми її отримали, напишіть у Telegram: опишіть ідею й додайте фото або ескіз.' };
-  var SENT = { title: 'Дякуємо', text: 'Ми отримали вашу заявку й незабаром зв\'яжемося з вами. Якщо хочете щось додати, напишіть нам у Telegram.' };
-  var SENT_NO_FILES = { title: 'Заявку надіслано', text: 'Текст дійшов, а файли ні. Надішліть, будь ласка, фото або ескіз нам у Telegram.' };
+  var NOT_SENT = { title: 'Заявку ще не надіслано', text: 'Поки що форма не передає заявки нам. Спробуйте, будь ласка, пізніше.' };
+  var SENT = { title: 'Дякуємо', text: 'Ми отримали вашу заявку й незабаром зв\'яжемося з вами.' };
+  var SENT_NO_FILES = { title: 'Заявку надіслано', text: 'Текст дійшов, а файли ні. Ми зв\'яжемося з вами й попросимо надіслати їх ще раз.' };
 
   function showDone(msg) {
     doneTitle.textContent = msg.title;
@@ -400,7 +403,14 @@
     doneTitle.focus();
   }
   function showSendError(text) {
-    sendErr.textContent = text || 'Не вдалося надіслати заявку. Перевірте з\'єднання й спробуйте ще раз або напишіть нам у Telegram.';
+    sendErr.textContent = (text || 'Не вдалося надіслати заявку. Перевірте з\'єднання й спробуйте ще раз.') + ' Поки що можна ';
+    var more = document.createElement('a');
+    more.href = 'https://t.me/di3Dworkshop';
+    more.target = '_blank';
+    more.rel = 'noopener';
+    more.textContent = 'подивитися наші роботи в каналі';
+    sendErr.appendChild(more);
+    sendErr.appendChild(document.createTextNode('.'));
     sendErr.hidden = false;
   }
   function resetForm() {
@@ -410,6 +420,7 @@
     fileErr.hidden = true;
     syncInput();
     render();
+    setError(serviceSelect, false);
     setError(comment, false);
     setError(contactInput, false);
   }
@@ -418,8 +429,11 @@
     e.preventDefault();
     var okIdea = ideaOk();
     var okContact = contactOk();
+    var okService = serviceOk();
+    setError(serviceSelect, !okService);
     setError(comment, !okIdea);
     setError(contactInput, !okContact);
+    if (!okService) { serviceSelect.focus(); return; }
     if (!okIdea) { comment.focus(); return; }
     if (!okContact) { contactInput.focus(); return; }
 
@@ -431,6 +445,7 @@
     submitBtn.textContent = 'Надсилаємо…';
 
     var data = new FormData();
+    data.append('service', serviceSelect.value);
     data.append('idea', comment.value.trim());
     data.append('contact', contactInput.value.trim());
     data.append('website', form.elements.website.value);

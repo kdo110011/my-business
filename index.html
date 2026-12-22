@@ -42,12 +42,6 @@
     { "@type": "Country", "name": "Україна" }
   ],
   "sameAs": ["https://t.me/di3Dworkshop"],
-  "contactPoint": {
-    "@type": "ContactPoint",
-    "contactType": "customer service",
-    "url": "https://t.me/di3Dideas",
-    "availableLanguage": "uk"
-  },
   "paymentAccepted": "Готівка, переказ на картку, накладений платіж",
   "makesOffer": [
     { "@type": "Offer", "itemOffered": { "@type": "Product", "name": "Брелоки на ключі" },
@@ -187,7 +181,7 @@
     <div class="idea-box">
       <div class="idea-text">
         <div class="idea-title">Є ідея або готова модель?</div>
-        <div class="idea-sub">Опишіть її в заявці або надішліть фото чи ескіз у Telegram. Ми вислухаємо й покажемо варіанти.</div>
+        <div class="idea-sub">Опишіть її в заявці й додайте фото чи ескіз. Ми вислухаємо й покажемо варіанти.</div>
       </div>
       <div class="idea-cta"><a class="btn btn-primary" href="#zayavka">Написати свою ідею</a></div>
     </div>
@@ -315,7 +309,7 @@
   <div class="wrap">
     <h2>Часті запитання</h2>
     <div class="faq">
-      <details open><summary>Як замовити свою ідею?</summary><div class="answer">Заповніть <a href="#zayavka">заявку</a> внизу сторінки: опишіть ідею й додайте фото, ескіз або модель. Або напишіть у групу Telegram. Ми вислухаємо, покажемо варіанти й погодимо результат до друку.</div></details>
+      <details open><summary>Як замовити свою ідею?</summary><div class="answer">Заповніть <a href="#zayavka">заявку</a> внизу сторінки: опишіть ідею й додайте фото, ескіз або модель. Ми вислухаємо, покажемо варіанти й погодимо результат до друку.</div></details>
       <details><summary>Скільки часу це займає?</summary><div class="answer">1–3 дні після фінального погодження. Залежить від обсягу.</div></details>
       <details><summary>З чого друкуєте і які є кольори?</summary><div class="answer">PLA, PETG, TPU, ASA, ABS. Близько 20 кольорів. Матеріал і колір обираємо разом із вами.</div></details>
       <details><summary>Скільки це коштує?</summary><div class="answer">Ціни в розділі «Послуги та ціни» вказані «від». Точну ціну називаємо після погодження.</div></details>
@@ -331,11 +325,10 @@
     <div class="contacts">
       <div class="contact contact-tg">
         <div class="contact-title">Telegram</div>
-        <div class="contact-text">Заявки — у групі, роботи — у каналі.
-          <span class="only-desk"><br><a href="https://t.me/di3Dideas" target="_blank" rel="noopener">t.me/di3Dideas</a><br><a href="https://t.me/di3Dworkshop" target="_blank" rel="noopener">t.me/di3Dworkshop</a></span>
+        <div class="contact-text">Наші роботи — у Telegram-каналі.
+          <span class="only-desk"><br><a href="https://t.me/di3Dworkshop" target="_blank" rel="noopener">t.me/di3Dworkshop</a></span>
         </div>
         <div class="contact-buttons only-mob">
-          <a class="btn btn-outline" href="https://t.me/di3Dideas" target="_blank" rel="noopener">Група для заявок</a>
           <a class="btn btn-outline" href="https://t.me/di3Dworkshop" target="_blank" rel="noopener">Канал з роботами</a>
         </div>
       </div>
@@ -369,11 +362,25 @@
     </div>
 
     <div id="zayavka" class="order-card">
-      <!-- data-endpoint: адрес Cloudflare Worker (инструкция в worker/README.md).
-           Пока он пустой, форма честно говорит, что заявку не отправила. -->
+      <!-- data-endpoint: куда отправлять заявку (сервер сайта, order.js, инструкция в ORDERS.md).
+           Если он пустой, форма честно говорит, что заявку не отправила. -->
       <form class="order-form" id="order-form" novalidate data-endpoint="zayavka">
         <h3 class="form-title">Залиште заявку</h3>
         <p class="form-sub">Опишіть ідею й залиште контакт. Ми напишемо вам, щоб погодити деталі.</p>
+        <div class="field">
+          <label for="f-service">Що потрібно</label>
+          <select id="f-service" name="service" required aria-describedby="e-service">
+            <option value="" selected disabled>Оберіть зі списку</option>
+            <option>Брелоки</option>
+            <option>Фігурки</option>
+            <option>Іграшки для тварин</option>
+            <option>Підставки</option>
+            <option>Горщики, вішалки, ключниці</option>
+            <option>Друк за моєю ідеєю</option>
+            <option>Для бізнесу</option>
+          </select>
+          <div class="field-error" id="e-service" hidden>Оберіть, будь ласка, що вам потрібно.</div>
+        </div>
         <div class="field">
           <label for="f-comment">Ваша ідея</label>
           <textarea id="f-comment" name="idea" rows="4" placeholder="Що хочете надрукувати, бажані розмір і колір" aria-describedby="e-comment"></textarea>
@@ -404,13 +411,13 @@
         </div>
         <div class="field-error send-error" id="e-send" role="alert" hidden></div>
         <button class="btn btn-primary btn-block" type="submit">Надіслати</button>
-        <p class="form-alt">Або напишіть нам у <a href="https://t.me/di3Dideas" target="_blank" rel="noopener">Telegram-групу</a>.</p>
+        <p class="form-note">Надсилаючи заявку, ви погоджуєтеся, що ми використаємо ваші контакти, щоб відповісти вам.</p>
       </form>
       <div class="order-done" id="order-done" role="status" hidden>
         <!-- Текст по умолчанию: js/main.js заменяет его по ответу сервера -->
         <h3 class="form-title" tabindex="-1" id="done-title">Заявку ще не надіслано</h3>
-        <p class="form-sub" id="done-text">Поки що форма не передає заявки нам. Щоб ми її отримали, напишіть у Telegram: опишіть ідею й додайте фото або ескіз.</p>
-        <a class="btn btn-primary btn-block" href="https://t.me/di3Dideas" target="_blank" rel="noopener">Написати в Telegram</a>
+        <p class="form-sub" id="done-text">Поки що форма не передає заявки нам. Спробуйте, будь ласка, пізніше.</p>
+        <a class="btn btn-outline btn-block" href="https://t.me/di3Dworkshop" target="_blank" rel="noopener">Подивитися наші роботи</a>
       </div>
     </div>
   </div>
