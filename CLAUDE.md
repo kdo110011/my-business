@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## What this is
 
-Landing page for «di.3D», a 3D-printing business in Kyiv. Plain HTML, CSS and JavaScript, no frameworks, no libraries, no build, lint, or test step. All paths are relative. The site lives on Railway (since 2026-12-21); the old GitHub Pages address only redirects there. `brief.md` is the source of truth for business facts and tone. `design/design.md` is the source of truth for look, layout, motion and mobile behavior (colors, type, spacing, blocks, animations, `prefers-reduced-motion`).
+Landing page for «di.3D», a 3D-printing business in Kyiv. Plain HTML, CSS and JavaScript, no frameworks, no build, lint, or test step. The only library is `pg` (PostgreSQL driver for `order.js`, allowed by the user on 2026-12-22); the page itself has none. All paths are relative. The site lives on Railway (since 2026-12-21); the old GitHub Pages address only redirects there. `brief.md` is the source of truth for business facts and tone. `design/design.md` is the source of truth for look, layout, motion and mobile behavior (colors, type, spacing, blocks, animations, `prefers-reduced-motion`).
 
 Files:
 - `index.html` — the page.
@@ -22,7 +22,7 @@ Allowed by the user on 2026-12-18: fonts Unbounded and Onest from Google Fonts (
 
 - The site is rebuilt from the Claude Design mockup (`design/design.md`) piece by piece. After each piece: say exactly what was done, stop, and wait for the user's «дальше». The plan is in `~/.claude/plans/` (the file for this build).
 - Done, all on branch `site-v2` (not pushed, not merged): header, hero, ticker, «Послуги та ціни» (phone: swipe row with a slider indicator, no text hint; on phone the video captions are left-aligned with the video), «Для бізнесу», «Прямо з принтера» and «Фігурки» rows, «Коротко про головне» (phone: compact, two per row), FAQ, contacts with map, «Як замовити» with the form, footer, scroll reveal.
-- Next: the user's review of the whole page; brief.md update for the form, map and rows when the user asks; the user sets up the Worker (`worker/README.md`) and sends the Worker URL, then it goes into `data-endpoint`.
+- Next: the user's review of the whole page; orders go through `order.js` (see `ORDERS.md`); next the user deploys it (push to `main`) and checks one real test order end to end.
 - Texts: from the mockup, with two fixes from brief.md (business discounts without percentages; the hero line «Є ескіз або готова модель?…»). Real texts come later.
 - Show the user the result on both widths (1440 and 390). Local preview: serve `/Users/admin` with `python3 -m http.server` and open `/my-business/`, so relative paths are tested under a subfolder.
 
@@ -38,8 +38,8 @@ Allowed by the user on 2026-12-18: fonts Unbounded and Onest from Google Fonts (
 
 - The page text is Ukrainian, polite «ви» form (set by brief.md, confirmed by the user, overriding their original request for Russian). Talk to the user in Russian.
 - Prices and business discounts in brief.md were approved by the user on 2026-12-15. If prices appear on the page, take them only from brief.md, written as «від …»; never invent any. The exact price is named after the order is agreed.
-- Main action (user's decision 2026-12-18): the order form with three fields only: «Ваша ідея» (text, or a file instead), «Як з вами зв'язатися» (free text, required), files up to 5, 40 MB in total. User's decision 2026-12-18: no name and no phone field in «Як замовити», anchor `#zayavka`. Every «Написати свою ідею» button (header, first screen, after prices, business band) and every «Хочу таке саме» leads to it. Sending: `data-endpoint="zayavka"` of `#order-form` posts FormData to `server.js`, which runs `worker/telegram-form.js` (checks and Telegram sending) and adds per-IP and concurrency limits. Setup: `worker/README.md`. `BOT_TOKEN` and `CHAT_ID` live only in Railway service variables: never in the repo, never in the chat. Requests must go to a private group, not the public `di3Dideas`: they contain client contacts and files. Form text and limits must stay in sync with the handler (5 files, 40 MB total, 2000 chars).
-- The Telegram group `t.me/di3Dideas` stays as a second way to order and a traffic source. The channel `t.me/di3Dworkshop` is the showcase, second first-screen button «Подивитися наші роботи», outlined. Never point the main order action at the channel: it is view-only.
+- Main action (user's decision 2026-12-18): the order form with four fields: «Що потрібно» (list, required; added 2026-12-22), «Ваша ідея» (text, or a file instead), «Як з вами зв'язатися» (free text, required), files up to 5, 40 MB in total. User's decision 2026-12-18: no name and no phone field in «Як замовити», anchor `#zayavka`. Every «Написати свою ідею» button (header, first screen, after prices, business band) and every «Хочу таке саме» leads to it. Sending: `data-endpoint="zayavka"` of `#order-form` posts FormData to `server.js`, which adds per-IP and concurrency limits and calls `order.js`: it validates (service from a fixed list, contact, idea or file), writes the lead to table `leads` in Railway PostgreSQL (`db/leads.sql`, created by the server at start with `IF NOT EXISTS`; status «новая», source «сайт»), then the bot writes to the owner in Telegram. The visitor sees «Дякуємо» if at least one of the two worked (user's decision 2026-12-22). Variables only in Railway and `.env`: `TELEGRAM_BOT_TOKEN`, `OWNER_TELEGRAM_ID`, `DATABASE_URL`; never in the repo, never in the chat. Orders must go to a private chat or group, not the public `di3Dideas`: they contain client contacts. Setup and details: `ORDERS.md`. The service list in `order.js` and in `<select id="f-service">` must stay identical; form text and limits must stay in sync with `order.js` (5 files, 40 MB total, 2000 chars).
+- No Telegram group on the site (user's decision 2026-12-22): the form is the only way to order, the public group `di3Dideas` is not linked anywhere. The channel `t.me/di3Dworkshop` is the showcase, second first-screen button «Подивитися наші роботи», outlined. Never point the main order action at the channel: it is view-only.
 - No floating or sticky buttons, pop-ups, snow or garlands. On the phone the button sits inside the page, not pinned to the bottom. The header is the only sticky element.
 - Look: light page `#f3f3f4`, text `#2a2428`, accent `#eb6130`, lines `#ccbce1`, business band `#eab8a1`. Exact values, sizes and blocks are in `design/design.md`. Print videos and figurines sit in horizontal rows (wheel, trackpad, swipe, arrow buttons; the wheel returns to the page at the row's end). Videos play muted in a loop only while visible, like a GIF; MP4, not GIF. Test media are labelled «ТЕСТ»; never pass a placeholder off as real work.
 - Motion must respect `prefers-reduced-motion: reduce` (everything visible at once, no movement, videos don't autoplay and show player controls), as described in `design/design.md`.
@@ -76,7 +76,7 @@ Allowed by the user on 2026-12-18: fonts Unbounded and Onest from Google Fonts (
 **Для кого сайт и главное действие**
 - Частные люди (себе или на подарок), владельцы животных, бизнес (салоны, кафе, магазины, компании: мерч с логотипом, декор).
 - Сейчас заказы идут только по знакомству. Сайт должен дать первый поток заказов со стороны.
-- Главное действие: оставить заявку в форме на сайте (идея, как связаться — свободным текстом, файлы; без имени и телефона). Telegram-группа — второй способ. Посмотреть работы в канале можно второй кнопкой первого экрана.
+- Главное действие: оставить заявку в форме на сайте (идея, как связаться — свободным текстом, файлы; без имени и телефона). Другого способа заказа на сайте нет (группу `di3Dideas` убрали 2026-12-22). Посмотреть работы в канале можно второй кнопкой первого экрана.
 
 **Тон текстов**
 - Украинский язык, на «ви», вежливо.
@@ -98,6 +98,12 @@ Allowed by the user on 2026-12-18: fonts Unbounded and Onest from Google Fonts (
 - Без согласия пользователя ничего не отправлять на GitHub.
 - Папку `images` не трогать: там настоящие фото (не менять, не удалять, не перезаписывать).
 - Цены меняем только вместе с `brief.md` и только по просьбе пользователя.
+- На сервере (Railway и всё, что на нём; решение пользователя 2026-12-22) три вещи без отдельного, осознанного разрешения пользователя не делать никогда. Разрешение даётся на каждое действие отдельно: общее «продолжай», «делай всё» или прежнее согласие на другое действие не считаются. Перед таким действием назвать его и последствия простыми словами и дождаться ответа:
+  - команды от имени администратора (root, sudo, любое повышение прав), в том числе через консоль или SSH в сервис;
+  - удаление чего-либо: файлов, базы данных, тома, переменных, домена, выкладок, сервиса, самого проекта `di-3d` (`railway delete`, `railway down`, `railway service delete` и аналоги);
+  - всё, что связано с деньгами: тариф, оплата, платёжные данные, лимиты расходов, увеличение ресурсов (память, процессор, число экземпляров, регионы, тома), платные дополнения.
+  Обычные выкладки отправкой в `main`, просмотр логов и статуса сюда не относятся.
+- Перед любым изменением на сервере (переменные, база, настройки, выкладка не из `main`) спросить себя: что будет, если это не сработает? Ответ «ничего страшного» (легко вернуть, данные не затронуты): делать. Чёткого ответа нет или неясно, что пропадёт: сначала сделать копию (выгрузка базы в `backup/`, запись прежних значений настроек) и только потом менять. Копию не складывать в репозиторий (`backup/` в `.gitignore`). Правило не отменяет запреты выше: удаление, права администратора и деньги по-прежнему требуют отдельного разрешения (решение пользователя 2026-12-22).
 
 ## `ask_model.py`
 
