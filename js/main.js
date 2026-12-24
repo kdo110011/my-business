@@ -499,3 +499,23 @@ function track(name, params) {
     if ((a.getAttribute('href') || '').indexOf('t.me/di3Dworkshop') !== -1) track('telegram_channel_click', { place: place });
   });
 })();
+
+/* Баннер согласия на аналитику. Сам выбор и загрузка Google Tag Manager — в <head> (di3dConsent). */
+(function () {
+  'use strict';
+  var box = document.getElementById('consent');
+  if (!box || typeof window.di3dConsent !== 'function') return;
+  var saved = null;
+  try { saved = localStorage.getItem('di3d-consent'); } catch (e) {}
+  if (saved !== 'granted' && saved !== 'denied') box.hidden = false;
+  function choose(granted) {
+    window.di3dConsent(granted);
+    box.hidden = true;
+  }
+  document.getElementById('consent-accept').addEventListener('click', function () { choose(true); });
+  document.getElementById('consent-decline').addEventListener('click', function () { choose(false); });
+  document.getElementById('consent-open').addEventListener('click', function () {
+    box.hidden = false;
+    document.getElementById('consent-accept').focus();
+  });
+})();

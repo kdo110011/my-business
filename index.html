@@ -60,19 +60,40 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&family=Unbounded:wght@500;600&display=swap">
 <link rel="stylesheet" href="css/style.css">
 <script src="js/main.js" defer></script>
-<!-- Google Tag Manager -->
-<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
-new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
-j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
-'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
-})(window,document,'script','dataLayer','GTM-PXQJCN8H');</script>
-<!-- End Google Tag Manager -->
+<!-- Аналитика и согласие (Google Consent Mode v2).
+     Пока человек не нажал «Прийняти», всё запрещено, а Google Tag Manager даже не загружается. -->
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('consent', 'default', {
+  ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied',
+  analytics_storage: 'denied', wait_for_update: 500
+});
+function di3dLoadGtm() {
+  if (window.di3dGtm) return;
+  window.di3dGtm = true;
+  (function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+  new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+  j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+  'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+  })(window,document,'script','dataLayer','GTM-PXQJCN8H');
+}
+function di3dConsent(granted) {
+  try { localStorage.setItem('di3d-consent', granted ? 'granted' : 'denied'); } catch (e) {}
+  gtag('consent', 'update', {
+    analytics_storage: granted ? 'granted' : 'denied',
+    ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied'
+  });
+  if (granted) di3dLoadGtm();
+}
+(function () {
+  var saved = null;
+  try { saved = localStorage.getItem('di3d-consent'); } catch (e) {}
+  if (saved === 'granted') di3dConsent(true);
+})();
+</script>
 </head>
 <body>
-<!-- Google Tag Manager (noscript) -->
-<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-PXQJCN8H"
-height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
-<!-- End Google Tag Manager (noscript) -->
 
 <header class="site-header">
   <div class="wrap header-row">
@@ -435,7 +456,18 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 </section>
 </main>
 
-<footer class="footer">di.3D · 3D-друк з пластику, Київ</footer>
+<footer class="footer">di.3D · 3D-друк з пластику, Київ · <button class="footer-link" type="button" id="consent-open">Налаштування cookie</button></footer>
+
+<div class="consent" id="consent" role="dialog" aria-labelledby="consent-title" aria-describedby="consent-text" hidden>
+  <div class="consent-body">
+    <h2 id="consent-title">Cookie та аналітика</h2>
+    <p id="consent-text">Ми хочемо розуміти, як люди користуються сайтом, і робити його зручнішим. Для цього використовуємо Google Analytics. Він вмикається лише з вашої згоди.</p>
+  </div>
+  <div class="consent-actions">
+    <button class="btn btn-primary btn-sm" type="button" id="consent-accept">Прийняти</button>
+    <button class="btn btn-outline btn-sm" type="button" id="consent-decline">Відхилити</button>
+  </div>
+</div>
 
 </body>
 </html>
