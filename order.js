@@ -92,7 +92,8 @@ async function notifyOwner(lead, files) {
     '📩 <b>Нова заявка з сайту' + (lead.id ? ' №' + lead.id : '') + '</b>\n\n' +
     '<b>Що потрібно:</b> ' + esc(lead.service) + '\n\n' +
     '<b>Ідея:</b>\n' + (lead.idea ? esc(lead.idea) : '(без тексту, дивіться файли)') + '\n\n' +
-    '<b>Як зв\'язатися:</b> ' + esc(lead.contact) +
+    '<b>Як зв\'язатися:</b> ' + esc(lead.contact) + '\n' +
+    '<b>Звідки:</b> ' + (lead.utm ? esc(lead.utm) : 'без міток') +
     (files.length ? '\n<b>Файлів:</b> ' + files.length : '');
 
   const message = new FormData();
@@ -153,6 +154,8 @@ async function handle(request) {
   const service = String(form.get('service') || '');
   const idea = String(form.get('idea') || '').trim().slice(0, MAX_IDEA);
   const contact = String(form.get('contact') || '').trim().slice(0, MAX_CONTACT);
+  /* UTM-метки: только латиница, цифры и знаки _ - / пробел; остальное вырезаем */
+  const utm = String(form.get('utm') || '').toLowerCase().replace(/[^a-z0-9_ \/-]/g, '').trim().slice(0, 120);
   const files = form.getAll('files').filter((f) => typeof f !== 'string' && f.size > 0);
 
   if (!SERVICES.includes(service)) return reply(400, { ok: false, error: 'service' });
@@ -162,14 +165,14 @@ async function handle(request) {
   if (files.reduce((sum, f) => sum + f.size, 0) > MAX_TOTAL) return reply(413, { ok: false, error: 'too_big' });
 
   /* 1) запись в базу: источник «сайт» и статус «новая» ставит сама таблица. В базе только названия файлов. */
-  const lead = { service, idea, contact, id: null };
+  const lead = { service, idea, contact, utm, id: null };
   let saved = false;
   try {
     await ensureTable();
     const names = JSON.stringify(files.map((f) => f.name.slice(0, 200)));
     const { rows } = await getPool().query(
-      'INSERT INTO leads (idea, contact, files, service) VALUES ($1, $2, $3::jsonb, $4) RETURNING id',
-      [idea || null, contact, names, service]
+      'INSERT INTO leads (idea, contact, files, service, utm) VALUES ($1, $2, $3::jsonb, $4, $5) RETURNING id',
+      [idea || null, contact, names, service, utm || null]
     );
     lead.id = rows[0].id;
     saved = true;

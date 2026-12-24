@@ -14,5 +14,10 @@ CREATE TABLE IF NOT EXISTS leads (
                CHECK (status IN ('новая', 'в работе', 'готово')),
     created_at TIMESTAMPTZ NOT NULL DEFAULT now(),
     service    TEXT,
+    utm        TEXT CHECK (char_length(utm) <= 200),
     CHECK (btrim(coalesce(idea, '')) <> '' OR files <> '[]'::jsonb)
 );
+
+-- Для таблицы, созданной раньше: добавляет колонку с UTM-метками (откуда пришла заявка).
+-- Колонка необязательная, старые заявки остаются с пустым значением.
+ALTER TABLE leads ADD COLUMN IF NOT EXISTS utm TEXT CHECK (char_length(utm) <= 200);
