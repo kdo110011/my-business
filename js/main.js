@@ -434,6 +434,20 @@ function track(name, params) {
     setError(contactInput, false);
   }
 
+  /* Метки из адреса страницы (?utm_source=...): откуда пришёл человек. Уходят вместе с заявкой на наш сервер. */
+  function utmFromUrl() {
+    var q = window.location.search || '';
+    var out = [];
+    ['source', 'medium', 'campaign', 'content'].forEach(function (k) {
+      var m = q.match(new RegExp('[?&]utm_' + k + '=([^&#]*)'));
+      var v = '';
+      if (m) { try { v = decodeURIComponent(m[1]); } catch (e) { v = ''; } }
+      out.push(v.toLowerCase().replace(/[^a-z0-9_-]/g, '').slice(0, 40));
+    });
+    while (out.length && !out[out.length - 1]) out.pop();
+    return out.some(Boolean) ? out.map(function (v) { return v || '-'; }).join(' / ') : '';
+  }
+
   form.addEventListener('submit', function (e) {
     e.preventDefault();
     var okIdea = ideaOk();
@@ -459,6 +473,8 @@ function track(name, params) {
     data.append('contact', contactInput.value.trim());
     data.append('website', form.elements.website.value);
     data.append('t', String(Date.now() - openedAt));
+    var utm = utmFromUrl();
+    if (utm) data.append('utm', utm);
     files.forEach(function (f) { data.append('files', f, f.name); });
 
     var ctrl = 'AbortController' in window ? new AbortController() : null;
