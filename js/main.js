@@ -1,4 +1,13 @@
 /* di.3D — движение по макету. Без библиотек. */
+
+/* События для аналитики: кладём в dataLayer, дальше их забирает Google Tag Manager.
+   Личные данные (текст идеи, контакт, имена файлов) сюда не попадают. */
+function track(name, params) {
+  var e = { event: name };
+  for (var k in params) if (Object.prototype.hasOwnProperty.call(params, k)) e[k] = params[k];
+  (window.dataLayer = window.dataLayer || []).push(e);
+}
+
 (function () {
   'use strict';
 
@@ -460,6 +469,8 @@
       })
       .then(function (body) {
         if (body && body.ok) {
+          /* Событие только если сервер подтвердил запись (recorded), а не просто ok: так не считаем ботов. */
+          if (body.recorded) track('generate_lead', { service: serviceSelect.value });
           showDone(body.files_failed ? SENT_NO_FILES : SENT);
           resetForm();
         } else {
@@ -473,5 +484,18 @@
         submitBtn.disabled = false;
         submitBtn.textContent = 'Надіслати';
       });
+  });
+})();
+
+/* Клики: главная кнопка первого экрана и ссылки в Telegram-канал. */
+(function () {
+  'use strict';
+  document.addEventListener('click', function (ev) {
+    var a = ev.target.closest ? ev.target.closest('a') : null;
+    if (!a) return;
+    var section = a.closest('section, header, footer');
+    var place = section ? (section.id || section.tagName.toLowerCase()) : 'page';
+    if (a.matches('.hero .btn-primary')) track('hero_cta_click', { place: place });
+    if ((a.getAttribute('href') || '').indexOf('t.me/di3Dworkshop') !== -1) track('telegram_channel_click', { place: place });
   });
 })();

@@ -185,7 +185,7 @@ async function handle(request) {
 
   if (!saved && !sent) return reply(502, { ok: false, error: 'not_delivered' });
   /* Если сообщение в Telegram не ушло, файлы не сохранились нигде: в базе только их названия */
-  return reply(200, { ok: true, files_failed: sent ? filesFailed : files.length });
+  return reply(200, { ok: true, recorded: true, files_failed: sent ? filesFailed : files.length });
 }
 
 module.exports = { handle, init, close, SERVICES };
